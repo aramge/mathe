@@ -3,7 +3,7 @@
 
 Was in diesem Repo noch zu tun ist. Die Lücken im Stoff stehen hier, soweit sie keinem
 Fehler F1–F10 zugeordnet sind; die übrigen in der Spalte „Material“ von
-=teaching/error-catalogue/error-catalogue.de.org=.
+=teaching/error-catalogue/error-catalogue.org=.
 
 * TODO Endung =.de= aus allen Dateinamen
 Seit dem Umzug vom 23.12.2026 gibt es hier nur noch Deutsch. Ein eigener Commit, danach
@@ -12,9 +12,9 @@ Seit dem Umzug vom 23.12.2026 gibt es hier nur noch Deutsch. Ein eigener Commit,
 =www/release.list= und =www/site.conf= sind einsprachig (23.12.2026). Fehlt: =make publish=
 (Trockenlauf zuerst) und der Link auf der Startseite in homelab
 (=nixos/hosts/kurt/www/index.html=).
-* TODO VTC-Hinweise aus den =notes.de.org=
+* TODO VTC-Hinweise aus den =notes.org=
 Kapitel, die eine Swahili-Fassung hatten, erwähnen Tanzania; das gehört jetzt nach
 =NgarumaVTC/math=.
-* TODO =curricula/primary/notes.de.tex= auf =praeambel.tex= (learning-tools) umstellen
+* TODO =curricula/primary/notes.tex= auf =praeambel.tex= (learning-tools) umstellen
 Org-Export ohne Präambel: Computer Modern und fehlende Zeichen („, —, €). Schon im alten
 Repo so.

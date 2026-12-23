@@ -32,7 +32,8 @@ Verein, Eltern, Termine, Abrechnung und fremdes Material.
 - Alles Gesetzte ist **deutsch**. Deutsche Anführungszeichen „…“, Komma als Dezimaltrennung
   (`$3{,}58$`).
 - Pfade, Ordner- und Dateinamen, Skript-Schalter und Make-Ziele bleiben **englisch**, wie
-  beim Umzug übernommen. Die Endung `.de` fällt in einem eigenen Commit weg (offen).
+  beim Umzug übernommen. Seit 23.12.2026 ohne Sprachendung: `praeambel.tex` setzt ohne
+  `.en`/`.sw` im Dateinamen deutsch, `cut_out.py` ebenso.
 - LaTeX-Makros (`\blattkopf`, `\aufgabe`, `\knickkante`) und Farbnamen sind deutsch.
 - Die Begriffsliste `basics/glossary/glossary.tsv` braucht es hier nur noch für die Fach-IDs
   der Lernkarten und die wenigen Blätter mit `\begriff`.
@@ -40,15 +41,15 @@ Verein, Eltern, Termine, Abrechnung und fremdes Material.
 ## Veröffentlichen
 
 Nur auf https://www.ramge-pm.de/mathe/, nur deutsch, nur was in `www/release.list` steht
-(`make publish`, über `www-publish` aus homelab). Die Liste hat noch die englischen Spalten
-von früher; sie fallen mit der Umstellung von `publish.sh` auf eine Sprache weg.
+(`make publish`, über `www-publish` aus homelab). Die Liste ist einsprachig: Quelle, Zielname,
+Titel; Dateien aus learning-tools mit `tools:`.
 
 ## Schrift
 
 Ausschließlich Latin Modern, gesetzt mit `lualatex` über `praeambel.tex` aus learning-tools (`tex/`). `make test`
 darf nur `lmroman*`, `latinmodern-math`, `lmmono*` und bei `pdflatex` `lm*.pfb` melden.
 Taucht etwas anderes auf, ist eine fremde Schrift hereingerutscht: melden, nicht
-stillschweigend ersetzen. (Bekannt: `curricula/primary/notes.de.tex` ist ein Org-Export ohne
+stillschweigend ersetzen. (Bekannt: `curricula/primary/notes.tex` ist ein Org-Export ohne
 Präambel und fällt auf Computer Modern zurück.)
 
 ## Satz-Dateien (learning-tools, `tex/`)
@@ -70,16 +71,16 @@ Pfade. Kein Blatt darf so heißen wie eine Datei in `tex/` von learning-tools.
 
 ## Blätter
 
-- Ein Ordner je Blatt, darin `.tex`, `.pdf` und `notes.de.org`. `make` findet jedes `.tex`
+- Ein Ordner je Blatt, darin `.tex`, `.pdf` und `notes.org`. `make` findet jedes `.tex`
   von allein.
-- Jede `notes.de.org` beginnt mit `#+title:` und `#+author:`, hat eine Lede vor der ersten
+- Jede `notes.org` beginnt mit `#+title:` und `#+author:`, hat eine Lede vor der ersten
   Überschrift und endet mit `* Herkunft` (woher, mit Datum). Gebaute Blätter haben
   `* Erprobt` — nur, was in der Stunde tatsächlich passiert ist.
 - Höchstens drei Aufgaben je Stundenblatt, sonst `…-a` und `…-b`. Passen Aufgabe und Lösung
   nicht bequem auf eine Seite, `\loesungsseite` statt quetschen: Schreibraum geht vor
   Blattzahl. Mehr Stoff bekommt `\zeitplan` und `\sollbruchstelle`.
 - Jeder Aufgabenzettel bekommt das schwache 5-mm-Raster (`raster.tex`).
-- Die Merkblätter in `basics/` sind zugleich Kapitel von `basics/book/basics-book.de.tex`:
+- Die Merkblätter in `basics/` sind zugleich Kapitel von `basics/book/basics-book.tex`:
   Weiche `\ifdefined\imbuch\else … \fi`, eine Zeile `\kapitel` im Buch, Pakete auch in dessen
   Präambel.
 - Lernkarten: `\karte{ID}{Frage}{Antwort}` im Faltblatt, die Attribute (Fach, Leitidee,
