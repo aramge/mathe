@@ -5,15 +5,15 @@
 #   make basics                   nur die Blätter unter basics/ (ebenso algebra, calculus, …)
 #   make pfad/zu/blatt.pdf        nur dieses
 #   make test                     eingebettete Schriften zeigen
-#   make check-private            nichts Privates im Arbeitsbaum (scripts/check_private.py)
+#   make check-private            nichts Privates im Arbeitsbaum (check_private.py aus learning-tools)
 #   make clean                    Nebenprodukte entfernen, PDFs behalten
 #   make check-public             freigegebene PDFs bauen und auf Privates prüfen
 #   make publish-dry              wie publish, aber nur Trockenlauf (= make publish DRY=1)
-#   make publish                  freigegebene PDFs nach https://www.ramge-pm.de/math/
+#   make publish                  freigegebene PDFs nach https://www.ramge-pm.de/mathe/
 #
 # make entscheidet nicht selbst, ob ein PDF veraltet ist: jedes Ziel ruft latexmk,
 # und latexmk baut nur, was sich geändert hat. Es kennt alle Eingaben eines Blattes
-# (auch lib/ und Bilder), vergleicht Prüfsummen statt Zeitstempeln — die nach
+# (auch die Dateien aus learning-tools und Bilder), vergleicht Prüfsummen statt Zeitstempeln — die nach
 # einem git checkout nichts taugen — und kennt die Zahl der nötigen Durchläufe.
 #
 # Gebaut wird mit lualatex: es bettet Latin Modern als OpenType ein. Dieselben
@@ -25,13 +25,19 @@ SHELL := /bin/sh
 # Bei -j die Ausgabe je Blatt zusammenhalten statt verschränken.
 MAKEFLAGS += --output-sync=target --no-print-directory
 
-# Jedes Blatt schreibt \input{praeambel}, liegt aber drei bis vier Ebenen tief.
-# Über TEXINPUTS findet es die gemeinsame Präambel, ohne relative Pfade in den
-# Quelldateien. Der abschließende Doppelpunkt hängt die Standardpfade an.
-export TEXINPUTS := $(CURDIR)/lib:$(TEXINPUTS)
+# Präambel, Layouts und Skripte liegen im Nachbar-Repo learning-tools (anders: make TOOLS=…).
+# Jedes Blatt schreibt \input{praeambel}; über TEXINPUTS findet es tex/ dort, ohne
+# relative Pfade in den Quelldateien. Der abschließende Doppelpunkt hängt die
+# Standardpfade an.
+TOOLS ?= $(abspath $(CURDIR)/../learning-tools)
+ifeq ($(wildcard $(TOOLS)/tex/praeambel.tex),)
+$(error learning-tools nicht gefunden: $(TOOLS) — TOOLS=… setzen)
+endif
+export TOOLS
+export TEXINPUTS := $(TOOLS)/tex:$(TEXINPUTS)
 
 ORDNER := basics algebra calculus probability teaching aids flashcards curricula templates
-QUELLEN := $(sort $(shell find . -name '*.tex' ! -path './lib/*' ! -path './.git/*' ! -path './build/*' -printf '%P\n'))
+QUELLEN := $(sort $(shell find . -name '*.tex' ! -path './.git/*' ! -path './build/*' -printf '%P\n'))
 PDFS := $(QUELLEN:.tex=.pdf)
 
 LATEXMK := latexmk -lualatex -interaction=nonstopmode -halt-on-error
@@ -44,7 +50,7 @@ all: $(PDFS)
 $(ORDNER): $$(filter $$@/%,$$(PDFS))
 
 # Im Ordner des Blattes bauen, damit die Nebenprodukte dort landen.
-# Blätter mit Fußzeile (lib/fusszeile.tex) bekommen den Git-Stand der Quelle
+# Blätter mit Fußzeile (fusszeile.tex) bekommen den Git-Stand der Quelle
 # in FUSSZEILE_GIT; -g, weil ein Commit den Hash ändert, ohne dass eine Datei
 # neuer wird. Ein Buch, das Blätter mit \kapitel{Titel}{Pfad} einliest, bekommt dazu
 # in FUSSZEILE_GIT_KAPITEL je Kapitel „Pfad<TAB>Stand;“ — so trägt jede Seite den Stand
@@ -105,15 +111,15 @@ test:
 	[ "$$gefunden" = 1 ] || { echo "Keine Lauf-Logs da - erst bauen."; exit 1; }
 
 check-private:
-	@scripts/check_private.py
+	@$(TOOLS)/scripts/check_private.py
 
 # --- Veröffentlichen ---------------------------------------------------------------
-# Nur was in www/release.list steht, geht nach https://www.ramge-pm.de/math/. Erst die
+# Nur was in www/release.list steht, geht nach https://www.ramge-pm.de/mathe/. Erst die
 # Liste prüfen (Pfade, Zielnamen), dann genau diese PDFs bauen, dann jedes auf gesperrte
 # Wörter und private Metadaten prüfen. Bereitgestellt wird in
 # build/www/, nie aus dem Repo selbst. Übertragen wird mit www-publish aus dem
 # homelab-Repo (rsync --delete); dessen Pfad kommt aus der Umgebung: WWW_PUBLISH=… make publish.
-WWW := scripts/publish.sh
+WWW := $(TOOLS)/scripts/publish.sh
 WWW_LISTE := www/release.list
 WWW_PDFS = $(shell awk -F'\t' 'NF >= 3 && $$1 !~ /^[\043\133]/ {print $$1}' $(WWW_LISTE))
 WWW_PUBLISH ?= www-publish
@@ -128,7 +134,7 @@ www-stage: check-public
 
 publish: www-stage
 	@command -v '$(WWW_PUBLISH)' >/dev/null || { echo "www-publish fehlt: WWW_PUBLISH=… setzen"; exit 1; }
-	@'$(WWW_PUBLISH)' $(if $(DRY),-n) build/www math
+	@'$(WWW_PUBLISH)' $(if $(DRY),-n) build/www mathe
 
 publish-dry:
 	@$(MAKE) publish DRY=1

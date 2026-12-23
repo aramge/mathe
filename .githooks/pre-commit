@@ -1,3 +1,4 @@
 #!/bin/sh
-# Refuse to commit anything private (names, school, local paths). See scripts/check_private.py.
-exec "$(git rev-parse --show-toplevel)/scripts/check_private.py" --staged
+# Nichts Privates (Namen, Schule, lokale Pfade). Prüfskript aus learning-tools.
+top=$(git rev-parse --show-toplevel)
+exec "${TOOLS:-$top/../learning-tools}/scripts/check_private.py" --staged

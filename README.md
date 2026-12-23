@@ -1,25 +1,31 @@
-# Mathematik — Grundlagen für Schule und Berufsausbildung
+# Mathematik — Merkblätter, Übungsblätter, Lernkarten
 
-Merkblätter, Übungsblätter und Lernkarten zur Grundlagenmathematik: ganze Zahlen,
+Material aus der Einzelnachhilfe am Gymnasium in Schleswig-Holstein: ganze Zahlen,
 schriftliches Rechnen, Brüche, Dezimalzahlen, Prozente, Verhältnisse, Einheiten, Fläche und
-Volumen. Alles in LaTeX für A4 gesetzt und zum Ausdrucken gedacht.
+Volumen, dazu Ansätze zu Algebra, Analysis und Stochastik. Alles in LaTeX für A4 gesetzt
+und zum Ausdrucken gedacht.
 
-Das Material ist für Einzelnachhilfe am Gymnasium in Schleswig-Holstein (Klasse 5–7)
-entstanden und folgt vorerst dessen Reihenfolge. Es soll auch am Ngaruma Vocational
-Training Centre (Kilimanjaro, Tanzania) dienen: Die Grundlagen sind dieselben, nur die
-Zeitpunkte nicht. Den Abgleich mit VETA Level I, Primarschule und O-Level hält
-[curricula/tanzania/notes.de.org](curricula/tanzania/notes.de.org) fest.
+Die fertigen Blätter stehen als PDF unter https://www.ramge-pm.de/mathe/.
 
-Die fertigen Blätter stehen als PDF unter https://www.ngarumavtc.org/math/.
+## Bauen
 
-Die englische [README.md](README.md) ist ausführlicher und gilt für Bauen, Ordner und
-Datenschutz. Kurz:
+Neben diesem Repo muss [learning-tools](https://github.com/aramge/learning-tools) liegen
+(Präambel, Layouts, Skripte); anderswo: `make TOOLS=…`. Gesetzt wird mit `lualatex` in
+Latin Modern.
 
-- **Deutsch** (`….de.tex`) ist das Original und maßgeblich.
-- **Kiswahili** (`….sw.tex`) ist die Fassung für Tanzania: Erklärung auf Kiswahili, die
-  Fachwörter auch auf Englisch, die Übungen in Stufen bis zum Prüfungsenglisch. Noch
-  ungeprüft. Die englischen Fassungen sind seit 06.12.2026 gelöscht.
-- `make` baut alles, `make check-private` prüft auf Privates. Einmal je Klon:
-  `git config core.hooksPath .githooks`.
+- `make` baut alles, `make -j4` vier zugleich, `make basics` nur einen Ordner.
+- `make test` zeigt die eingebetteten Schriften.
+- `make check-private` prüft auf Privates. Einmal je Klon: `git config core.hooksPath .githooks`.
+
+## Ordner
+
+| Ordner | Inhalt |
+|---|---|
+| `basics/` | Grundlagen Klasse 5–7, je Thema Merkblatt, Übungen, Lernkarten; `basics/book/` als Band |
+| `algebra/`, `calculus/`, `probability/` | weiterführender Stoff |
+| `flashcards/` | Kartenliste `cards.tsv`, Plan `schedule.tsv`, Ausschneidebögen |
+| `teaching/` | Didaktik: Fehlerkatalog, Lernmethoden, Merkblatt für Eltern |
+| `curricula/` | eigene Übersichten über Lehrpläne (nur Verweise, keine Auszüge) |
+| `aids/`, `templates/` | Taschenrechner-Notizen, Vorlagen |
 
 © 2026 Axel Ramge, [CC BY-SA 4.0](LICENSE).

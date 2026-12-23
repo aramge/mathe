@@ -5,67 +5,15 @@ Was in diesem Repo noch zu tun ist. Die Lücken im Stoff stehen hier, soweit sie
 Fehler F1–F10 zugeordnet sind; die übrigen in der Spalte „Material“ von
 =teaching/error-catalogue/error-catalogue.de.org=.
 
-* Ausrichtung Tanzania
-Das Material folgt vorerst dem Gymnasium in Schleswig-Holstein. Abgleich, Befund und
-Vorbehalte: [[file:curricula/tanzania/notes.de.org][curricula/tanzania/notes.de.org]]. Die vier
-offenen Punkte stehen dort unter „Offen“.
-
-** TODO Werkstatt-Fassung von „Wir streichen das Zimmer“
-=basics/area-volume/exercise-paint-room.de.tex= nicht übersetzen: Das VTC bildet keine
-Maler aus. Stattdessen eigene Bearbeitung als =….sw.tex= mit derselben Mathematik
-(Fläche, Fenster und Tür in cm abziehen, aufrunden auf ganze Einheiten, Lohn, Kosten in
-TZS) in einem Beruf des VTC. Vorschlag Masonry and Bricklaying, „Tunajenga ukuta“: echte
-Wand im VTC ausmessen, Steine je m², Zement in 50-kg-Säcken, Tageslohn des Fundi;
-Zugabe Verschnitt +5 % und Preisvergleich. Später je Gewerk ein Blatt: Carpentry
-(Deckenplatten 1,2 × 2,4 m), Electrical (Kabellänge, Rollen zu 100 m), Sewing (Stoff für
-Schuluniformen). Zahlen (Steinformat, Steine je m², Zementpreis, Tageslohn) vom
-Ausbilder vor Ort bestätigen lassen; bis dahin als angesetzt markieren. Gehört zum Punkt
-„Werkstatt-Beispiele prüfen“ in =curricula/tanzania/notes.de.org=. (Notiert 06.12.2026.)
-
-** TODO Kasten „mit angehängten Nullen“ in die Swahili-Fassung
-=basics/long-multiplication/long-multiplication.de.tex= hat seit 07.12.2026 auf Seite 2 einen
-Kasten mit der zweiten Schreibweise (jede Zeile als ganzes Teilprodukt, $486 \cdot 30 =
-14580$, rechts bündig), dazu den Tipp zur Nullzeile „nur beim Einrücken“. In
-=long-multiplication.sw.tex= fehlt beides. Erst nachziehen, wenn aus Tanzania
-zurückgemeldet ist, welche Schreibweise dort in der Schule gilt: Ist es die mit Nullen,
-gehört sie in der Swahili-Fassung vielleicht nach vorn statt in den Kasten. (Notiert 07.12.2026.)
-
-* Englische Fassung
-** DONE Grundlagen übersetzt (29.11.2026)
-Merkblätter, Buch, Übungsblätter und Lernkarten in =basics/= als =….en.tex=, mit Swahili
-inline (=\sw{…}=, Glossar in =basics/glossary/=). Schriftliche Verfahren, Geld und Alltag
-an Tanzania angepasst; was abweicht, steht je Ordner in =notes.de.org= unter „Englische
-Fassung“. =ids.py= prüft, dass englische Karten die deutschen IDs tragen.
-** TODO Swahili von einer Muttersprachlerin oder einem Muttersprachler prüfen lassen
-Alle =\sw{…}= und das Glossar, am besten jemand, der in Tanzania Mathematik unterrichtet.
-Besonders die Einträge mit Quelle „Vorschlag“.
-** TODO Englisch gegenlesen
-Die englischen Titel und Texte stammen von mir (Claude), britisches Englisch.
-** TODO =make check-translations=
-Meldet jede =….en.tex=, deren =translation-of=-Commit älter ist als der letzte Commit der
-deutschen Vorlage. Bewusst abweichende Fassungen (siehe =notes.de.org=) brauchen eine
-Ausnahme oder einen Vermerk im Kopf.
-** DONE Eltern-Merkblatt als Bearbeitung, nicht als Übersetzung
-=teaching/parents-learning/=: Englisch für „Eltern“ durchgehend „parents and guardians“
-(Swahili „wazazi na walezi“), weil viele Lernende in Ngaruma Waisen sind und bei
-Verwandten oder Betreuern leben. Für VTC-Auszubildende im Text auch „anyone who supports a
-learner at home“ (Sponsor, Mentor). Die deutsche Fassung bleibt bei „Eltern“. Im
-=translation-of=-Kopf und in =notes.de.org= vermerken, dass die Fassung bewusst abweicht.
-(Entschieden 29.11.2026.)
-
-* Umzug vom 29.11.2026
-** DONE GitHub-Repo und Pages
-Seit 29.11.2026 öffentlich, Pages über GitHub Actions unter https://math.ngarumavtc.org/
-(HTTPS erzwungen, Domain in der Organisation verifiziert). DNS-Zone ngarumavtc.org bei
-Hetzner (Cloud-API): TXT =_github-pages-challenge-ngarumavtc=, CNAME =math → ngarumavtc.github.io.=
-** DONE Umzug nach https://www.ngarumavtc.org/math/ (19.12.2026)
-Webserver mkuu2 (NgarumaVTC/nixos, =hosts/mkuu2/web.nix=) holt das Repo alle 15 min und
-baut mit =scripts/publish.sh site=. math.ngarumavtc.org leitet 1:1 auf =/math/<pfad>= um;
-GitHub Pages und =.github/workflows/pages.yml= sind weg. Impressum und Datenschutz liegen
-jetzt auf www.ngarumavtc.org.
-** TODO =basics/book/basics-book.sw.pdf= neu bauen
-Die Quelle nennt seit 19.12.2026 die neue Adresse; das committete PDF noch
-math.ngarumavtc.org (leitet um, also nicht dringend).
-** TODO =curricula/primary/notes.de.tex= auf =lib/praeambel.tex= umstellen
+* TODO Endung =.de= aus allen Dateinamen
+Seit dem Umzug vom 23.12.2026 gibt es hier nur noch Deutsch. Ein eigener Commit, danach
+=www/release.list= und die =\kapitel=-Pfade im Buch nachziehen.
+* TODO =www/release.list= auf eine Sprache
+Englische Spalten und Rubriken streichen, sobald =publish.sh= in learning-tools einsprachig ist.
+Dann erstmals nach https://www.ramge-pm.de/mathe/ veröffentlichen.
+* TODO VTC-Hinweise aus den =notes.de.org=
+Kapitel, die eine Swahili-Fassung hatten, erwähnen Tanzania; das gehört jetzt nach
+=NgarumaVTC/math=.
+* TODO =curricula/primary/notes.de.tex= auf =praeambel.tex= (learning-tools) umstellen
 Org-Export ohne Präambel: Computer Modern und fehlende Zeichen („, —, €). Schon im alten
 Repo so.

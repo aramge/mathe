@@ -1,0 +1,4 @@
+# Sperrlisten für check_private.py aus learning-tools (Aufbau dort). Pfade relativ zu diesem Repo.
+folders ../mathe-nachhilfe except common www build
+words ../mathe-nachhilfe/www/sperrwoerter.txt
+word mathe-nachhilfe
