@@ -8,9 +8,10 @@ Fehler F1–F10 zugeordnet sind; die übrigen in der Spalte „Material“ von
 * TODO Endung =.de= aus allen Dateinamen
 Seit dem Umzug vom 23.12.2026 gibt es hier nur noch Deutsch. Ein eigener Commit, danach
 =www/release.list= und die =\kapitel=-Pfade im Buch nachziehen.
-* TODO =www/release.list= auf eine Sprache
-Englische Spalten und Rubriken streichen, sobald =publish.sh= in learning-tools einsprachig ist.
-Dann erstmals nach https://www.ramge-pm.de/mathe/ veröffentlichen.
+* TODO Erstmals nach https://www.ramge-pm.de/mathe/ veröffentlichen
+=www/release.list= und =www/site.conf= sind einsprachig (23.12.2026). Fehlt: =make publish=
+(Trockenlauf zuerst) und der Link auf der Startseite in homelab
+(=nixos/hosts/kurt/www/index.html=).
 * TODO VTC-Hinweise aus den =notes.de.org=
 Kapitel, die eine Swahili-Fassung hatten, erwähnen Tanzania; das gehört jetzt nach
 =NgarumaVTC/math=.
