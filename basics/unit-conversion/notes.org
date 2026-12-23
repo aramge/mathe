@@ -90,30 +90,6 @@ nimmt die Ziffern als Liste =Ziffer/Farbe= und die Kommastelle als Anzahl Ziffer
 
 Noch nicht eingesetzt.
 
-* Fassung für Tanzania (Kiswahili)
-
-Am 06.12.2026 nach dem Muster von [[file:../fractions/notes.org][Brüche]] umgebaut.
-
-- =unit-conversion.sw.tex= :: Merkblatt auf Kiswahili. „Darf weg / darf nie weg“ heißt
-  „ondoa / usiondoe kamwe“ (entferne / entferne nie). Zwei Musterbeispiele mit englischer
-  Aufgabe in einer Zeile mit der Rechenanweisung. Zweispaltige Teile in =\small=, damit
-  einseitig. Umrechnungszahl = /namba ya kubadilisha/ (neu in der Begriffsliste).
-- =exercise-unit-conversion.sw.tex= :: Stufe 2, Wortleiste im Merkkasten. In der Lösung
-  „it is correct to leave out zeros …“ statt „may go“.
-
-Ungeprüft.
-
-Seit 11.12.2026 hinter der deutschen Fassung zurück: Seite 2 (Einheitentabelle) fehlt, und
-„Zwei Einheiten auf einmal“ steht dort noch auf Seite 1.
-
-* Englische Fassung
-
-Am 29.11.2026 übersetzt: =exercise-unit-conversion.en.tex=, =unit-conversion.en.tex=. Englisch mit den Fachwörtern auf Kiswahili inline (=\sw{…}=, aus =basics/glossary/=, ungeprüft), Dezimalpunkt, $\times$ und $\div$.
-
-Bewusst abweichend vom Original: Ohne Geld-Treppe (Euro, Cent): Die Shilling wird ohne kleinere Einheit benutzt. In der Übung ersetzen Meter und Liter die Cent-Aufgaben.
-
-Am 06.12.2026 gelöscht: Die englischen Fassungen sind durch die Swahili-Fassungen (=….sw.tex=, siehe „Fassung für Tanzania“) ersetzt und stehen nur noch in der Git-Historie.
-
 * Herkunft
 
 Angelegt am 19.11.2026 auf Axels Wunsch für die Orientierungsstufe: ein Merkblatt mit

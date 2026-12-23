@@ -1,8 +1,15 @@
 #+title: Curricula der Grundschule
 #+author: Axel Ramge
 #+LATEX_COMPILER: lualatex
-#+LATEX_HEADER: \usepackage{unicode-math}
-#+LATEX_HEADER: \setmathfont{Latin Modern Math}
+#+LATEX_CLASS_OPTIONS: [11pt,a4paper]
+#+LATEX_HEADER: \input{praeambel}
+#+OPTIONS: date:nil
+# notes.tex ist der Export dieser Datei, mit der Präambel aus learning-tools statt der
+# Org-Pakete. Neu erzeugen:
+#   emacs -Q --batch notes.org --eval '(progn (require (quote ox-latex))
+#     (setq org-latex-default-packages-alist (quote (("" "longtable" nil) ("" "hyperref" nil)))
+#           org-latex-packages-alist nil org-latex-hyperref-template nil)
+#     (org-latex-export-to-latex))'
 
 Was in Schleswig-Holstein bis zum Ende der 4. Klasse dran ist. Gebraucht als Maßstab für
 Lücken: wer in der Orientierungsstufe hängt, hängt oft an etwas aus Klasse 3 oder 4, und

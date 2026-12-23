@@ -31,10 +31,10 @@ Kopfzeile; sie lassen sich in einer Tabellenkalkulation öffnen, sortieren und f
   Verhältnisse und Maßstab: L4; Diagramme und Mittelwert: L5. Lernkarten zum Lernen: leer.
 - *Thema*: der Ordner des Merkblatts in =basics/= (=fractions=, =unit-conversion=, …). Auf
   der Karte zum Ausschneiden steht der Titel dieses Merkblatts.
-- *Schulart*: =gymnasium= oder =vtc=. Für jede aktive Karte gibt es eine Zeile =gymnasium=;
-  fehlt die Zeile =vtc=, gehört die Karte (noch) nicht zum VTC-Stoff.
-- *Stufe*: Gymnasium die Klasse (unten), VTC das Level (=I=).
-- *Modul*: nur VTC, =MATH 01= bis =MATH 05=.
+- *Schulart*: hier nur =gymnasium=; jede aktive Karte hat eine Zeile. Das Werkzeug kennt
+  weitere Schularten (in NgarumaVTC/math =vtc=).
+- *Stufe*: die Klasse (unten).
+- *Modul*: hier leer.
 - *Woche*: eine Woche (=12=) oder ein Bereich (=4-7=), leer wenn unbekannt.
 
 * Regeln
@@ -82,15 +82,6 @@ Grundschule (Klasse 1 bis 4), sonst =5= bis =13=. Sie steht in =schedule.tsv= in
 | 10     | alles mit Potenzen (K0071–K0077)                                                     |
 | L      | Lehrerkarten, keine Klassenstufe; gesetzt als „Lehrer“ (K0230–K0236)                 |
 
-* VTC
-
-Die Zeilen =vtc= kommen aus dem 36-Wochen-Plan VETA Level I im Abgleich
-[[file:../curricula/tanzania/notes.org][Gymnasium und Tanzania]], *je Thema*, nicht je
-Karte geprüft. Wo der Plan einen Bereich nennt (Brüche: Wochen 4–7), steht der Bereich. Das
-Modul =MATH 01= für die Wochen 1–10 ist erschlossen: Der Plan nennt =MATH 01= für Woche 1 und
-=MATH 02= ab Woche 13. Einheiten und Ingenieurmethode laufen „durchgehend“: Zeile ohne Woche.
-Diagramme, Mittelwert, Sachaufgaben, Lernen und die Lehrerkarten haben keine Zeile =vtc=.
-Vorbehalt wie dort: Das VETA-Original liegt nicht vor.
 
 * Neue Karten
 
@@ -106,10 +97,9 @@ Vorbehalt wie dort: Das VETA-Original liegt nicht vor.
 
 * Auswahl
 
-=python3 flashcards/cut_out.py --out DATEI.sw.tex= schreibt einen Bogen zum Ausschneiden
-mit einer Auswahl: =--school vtc=, =--grade 6= (auch =G,5,6=), =--weeks 4-7=, =--topic
+=python3 flashcards/cut_out.py --out DATEI.tex= (aus learning-tools) schreibt einen Bogen
+zum Ausschneiden mit einer Auswahl: =--grade 6= (auch =G,5,6=), =--weeks 4-7=, =--topic
 fractions=. Eine Woche =4-7= zählt, wenn sie den gesuchten Bereich berührt.
-Die Karten zeigen die Stufe der gewählten Schulart („Ngazi I“ statt „Dar. 6“).
 
 * Vergabe am 22.11.2026
 
@@ -156,8 +146,8 @@ Angelegt am 22.11.2026 auf Axels Wunsch: je Karte eine eindeutige, für das ganz
 einheitliche ID als laufende Nummer, die Karten bleiben Faltblatt und Handschrift. Die
 Klasse je Karte ebenfalls am 22.11.2026 auf Axels Wunsch.
 Gedruckte Karten zum Ausschneiden am 24.11.2026 auf Axels Wunsch.
-Attribute in Tabellen am 13.12.2026 auf Axels Wunsch: Fach, Leitidee, Thema, Schulart
-(Gymnasium, VTC), Klasse, Woche, Nachtragsnummern; =register.tsv= ging in =cards.tsv= auf,
+Attribute in Tabellen am 13.12.2026 auf Axels Wunsch: Fach, Leitidee, Thema, Schulart,
+Klasse, Woche, Nachtragsnummern; =register.tsv= ging in =cards.tsv= auf,
 die Klasse wanderte aus der Quelle nach =schedule.tsv=. Leitideen nach der Fassung der
 Fachanforderungen vom September 2014 (Kerninhalte Sek. I); die Auflage 2024 im Wortlaut
 noch nicht verglichen.

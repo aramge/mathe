@@ -49,8 +49,8 @@ Titel; Dateien aus learning-tools mit `tools:`.
 Ausschließlich Latin Modern, gesetzt mit `lualatex` über `praeambel.tex` aus learning-tools (`tex/`). `make test`
 darf nur `lmroman*`, `latinmodern-math`, `lmmono*` und bei `pdflatex` `lm*.pfb` melden.
 Taucht etwas anderes auf, ist eine fremde Schrift hereingerutscht: melden, nicht
-stillschweigend ersetzen. (Bekannt: `curricula/primary/notes.tex` ist ein Org-Export ohne
-Präambel und fällt auf Computer Modern zurück.)
+stillschweigend ersetzen. `curricula/primary/notes.tex` ist ein Org-Export, aber mit
+`\input{praeambel}`; wie er neu erzeugt wird, steht im Kopf von `notes.org`.
 
 ## Satz-Dateien (learning-tools, `tex/`)
 

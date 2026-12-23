@@ -15,7 +15,7 @@ Das Merkblatt ist das Stoffblatt im Ordner des Themas, das =flashcards/cards.tsv
 Karte nennt (seit 13.12.2026; vorher hielt das Skript die Ausnahmen fest). Für Ordner ohne
 Merkblatt steht der Titel im Skript (=learning= → „Wie Lernen funktioniert“). Welche Karten
 auf den Bogen kommen, entscheidet die Klasse am Gymnasium in =flashcards/schedule.tsv=; das
-Fach oben links kommt aus =cards.tsv=. Auswahlbögen (etwa VTC, Wochen 4–7) schreibt das
+Fach oben links kommt aus =cards.tsv=. Auswahlbögen (etwa Klasse 6, Wochen 4–7) schreibt das
 Skript mit =--out=, siehe [[file:../notes.org][Lernkarten]].
 
 Seit 28.11.2026 auch die Schülerkarten der Klasse 5* (K0216–K0229, Lernen lernen).
@@ -25,29 +25,6 @@ Seit 28.11.2026 auch die Schülerkarten der Klasse 5* (K0216–K0229, Lernen ler
 Die Lehrerkarten (Klasse =L=, K0230–K0236) stehen nicht auf dem Schülerblatt, sondern
 auf einem eigenen Bogen =teacher-cards-cut-out.tex=, im selben Lauf erzeugt. Vorn steht
 „Lehrer“ statt einer Klasse. Er ist nicht in =www/release.list=.
-
-* Fassung für Tanzania (Kiswahili)
-
-Seit 06.12.2026 schreibt das Skript auch =flashcards-cut-out.sw.tex= und
-=teacher-cards-cut-out.sw.tex= aus den Faltblättern =basics/*/flashcards-*.sw.tex=: Frage
-englisch, Antwort Kiswahili mit dem Satz zum Laut-Sagen (=\sema=, jetzt auch in
-=lib/karteikarten.tex=). Die Vokabelkarten der Faltblätter haben keine ID und kommen nicht
-auf die Bögen. Die Begriffsliste lädt der Kopf einmal, nicht je Faltblatt. Alle 219 Karten
-passen auf ihre Karte (kein „zu hoch“ im Log), 56 Seiten wie die anderen Sprachen. Ungeprüft
-wie alles Kiswahili. Die englischen Bögen sind mit den übrigen englischen Fassungen
-gelöscht; auf der englischen Website steht unter =flashcards-cut-out.pdf= jetzt der
-Swahili-Bogen.
-
-* A8 für Tanzania (aufgegeben)
-
-Vom 08.12. bis 21.12.2026 schrieb das Skript zusätzlich =flashcards-cut-out-a8.sw.tex=:
-dieselben Schülerkarten in DIN A8, sechzehn je Bogen, um in Tanzania Papier zu sparen
-(Layout =lib/karteikarten-a8.tex=, gedreht auf dem Bogen, Schriftgröße je Karte). Am
-21.12.2026 auf Axels Wunsch aufgegeben, Layout, Bogen und Schalter =--format= gelöscht; sie
-stehen in der Git-Historie (Commit =bcf27b5=). Es gilt wieder nur A7.
-
-Die für A8 gekürzte Swahili-Karte *K0044* (schriftlich mal mit Dezimalzahlen) hat seit
-21.12.2026 wieder ihre alte Länge. Für die Lernkarten gilt überall DIN A7.
 
 * Erzeugen und bauen
 

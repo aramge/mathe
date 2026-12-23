@@ -51,25 +51,10 @@ Kapitel mit mehr Seiten die übrigen, stimmen deren Seitenzahlen rechts nicht me
 
 * Lizenz
 
-© 2026 Axel Ramge, Creative Commons BY-SA 4.0. Gewählt, weil das Material auch in
-Tanzania benutzt und dafür übersetzt werden soll: jeder darf es kopieren, bearbeiten und
-übersetzen, muss den Namen nennen und Bearbeitungen unter derselben Lizenz weitergeben.
-Die Lizenz gilt für das Buch, nicht für das Repo — das bleibt privat.
-
-* Fassung für Tanzania (Kiswahili)
-
-Am 06.12.2026 kam =basics-book.sw.tex= dazu: die 16 Swahili-Merkblätter in derselben
-Reihenfolge, Titel, Impressum und Inhaltsverzeichnis auf Kiswahili, am Ende als Teil IV die
-ganze Begriffsliste (=\begriffstabelle=). Satzspiegel 12/12 mm statt 14/12, weil vier
-Merkblätter mit Kiswahili so eng gesetzt sind. 30 Seiten. Ungeprüft.
-
-* Englische Fassung
-
-Am 29.11.2026 übersetzt: =basics-book.en.tex=. Englisch mit den Fachwörtern auf Kiswahili inline (=\sw{…}=, aus =basics/glossary/=, ungeprüft), Dezimalpunkt, $\times$ und $\div$.
-
-Bewusst abweichend vom Original: Titel „Basic Mathematics“, Swahili-Untertitel „Hisabati ya Msingi“; Impressum nennt die Anpassungen.
-
-Am 06.12.2026 gelöscht: Die englischen Fassungen sind durch die Swahili-Fassungen (=….sw.tex=, siehe „Fassung für Tanzania“) ersetzt und stehen nur noch in der Git-Historie.
+© 2026 Axel Ramge, Creative Commons BY-SA 4.0. Gewählt, weil das Material weitergegeben
+und bearbeitet werden soll: jeder darf es kopieren, bearbeiten und übersetzen, muss den
+Namen nennen und Bearbeitungen unter derselben Lizenz weitergeben. Seit 23.12.2026 gilt sie
+für das ganze öffentliche Repo (=LICENSE=).
 
 * Herkunft
 

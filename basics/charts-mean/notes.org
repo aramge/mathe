@@ -22,29 +22,6 @@ und Zuordnungen in Tabellen und Diagrammen). Kein Name auf den Blättern.
 
 Noch nicht eingesetzt.
 
-* Fassung für Tanzania (Kiswahili)
-
-Am 06.12.2026 nach dem Muster von [[file:../fractions/notes.org][Brüche]] umgebaut.
-
-- =charts-mean.sw.tex= :: Merkblatt auf Kiswahili. Wochentage im Diagramm englisch abgekürzt
-  (Mon–Fri), Sportarten auf Kiswahili, die Uhrzeitachse in h: Die Swahili-Uhr zählt ab
-  Sonnenaufgang (8 Uhr = /saa mbili/), das hätte nur verwirrt. Neu in der Begriffsliste:
-  axis (/mhimili/, Frage an die Prüfung: auch „Balken“ heißt so), title, horizontal bar
-  chart, outlier (/thamani iliyo mbali/), value.
-- =exercise-charts.sw.tex= :: Stufe 2, Wortleiste im Merkkasten.
-- =flashcards-charts.sw.tex= :: Frage englisch, Antwort Kiswahili mit „Sema“, dazu 10
-  Vokabelkarten.
-
-Ungeprüft.
-
-* Englische Fassung
-
-Am 29.11.2026 übersetzt: =charts-mean.en.tex=, =exercise-charts.en.tex=, =flashcards-charts.en.tex=. Englisch mit den Fachwörtern auf Kiswahili inline (=\sw{…}=, aus =basics/glossary/=, ungeprüft), Dezimalpunkt, $\times$ und $\div$.
-
-Bewusst abweichend vom Original: Sportarten im Balkendiagramm: Fußball, Netball, Laufen, Volleyball. Mandazi statt Brezeln; Tagestemperaturen wie in der Region Kilimanjaro.
-
-Am 06.12.2026 gelöscht: Die englischen Fassungen sind durch die Swahili-Fassungen (=….sw.tex=, siehe „Fassung für Tanzania“) ersetzt und stehen nur noch in der Git-Historie.
-
 * Herkunft
 
 Angelegt am 22.11.2026 auf Axels Wunsch als Teil der weiteren Grundlagen-Merkblätter für
@@ -54,7 +31,6 @@ Median am 29.11.2026 ergänzt, auf Axels Wunsch, mit einem Kasten „Extra schar
 Schulweg in Minuten mit einem Ausreißer (10, 12, 15, 18, 95; Mittelwert 30, Median 15).
 Die erste Fassung nahm Taschengeld (5, 6, 8, 11, 95 €) und dazu als Ausblick die
 Einkommen in Deutschland (Mittelwert und Median der Bruttojahresverdienste 2025). Am
-29.11.2026 auf Axels Wunsch ersetzt: Das Merkblatt soll auch in Tanzania taugen, wo
-Taschengeld deutscher Kinder leicht über dem Verdienst der Eltern liegt; der Schulweg
-ist dort wie hier vertraut und braucht kein Geld. Die Einkommen sind ganz entfallen. Im Lehrplan steht der Median erst in Klasse 7–8
+29.11.2026 auf Axels Wunsch ersetzt: Der Schulweg ist allen vertraut und braucht kein
+Geld. Die Einkommen sind ganz entfallen. Im Lehrplan steht der Median erst in Klasse 7–8
 (=curricula/overview-grade1-abitur/=), darum die Chili nur am Kasten.
