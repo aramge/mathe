@@ -68,3 +68,28 @@ open Kern
 #eval (357 : Int) - 834                                        -- -477
 #eval -(wert (subtrahiere 0 (ziffern 834) (ziffern 357)) : Int)  -- -477, nach Satz 8.3
 #eval (-478 : Int) * -36                                       -- 17208
+
+-- Block 3: Dezimalzahlen
+open Kern.Dez in
+section
+#print axioms nullen_anhaengen
+#print axioms gleich_verlaesslich
+#print axioms angleichen
+#print axioms ganz_ist_dezimal
+#print axioms vergleich_gleiche_stellen
+#print axioms vergleich_angleichen
+#print axioms mehr_stellen_nicht_groesser
+#print axioms komma_unter_komma
+#print axioms plus_schreibweise
+#print axioms plus_gesetze
+#print axioms mal_schreibweise
+#print axioms mal_gesetze
+#print axioms mal_zehn
+#print axioms mal_nicht_immer_groesser
+#print axioms teilen_komma_verschieben
+#print axioms drittel_keine_dezimalzahl
+
+#eval Dez.plus ⟨35, 1⟩ ⟨125, 2⟩     -- { z := 475, k := 2 }: 3,5 + 1,25 = 4,75
+#eval Dez.minus ⟨35, 1⟩ ⟨125, 2⟩    -- { z := 225, k := 2 }: 3,5 − 1,25 = 2,25
+#eval Dez.mal ⟨5, 1⟩ ⟨12, 1⟩        -- { z := 60, k := 2 }: 0,5 · 1,2 = 0,60
+end

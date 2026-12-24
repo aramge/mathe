@@ -86,6 +86,23 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
 - Nicht dabei: Division mit Vorzeichen. Sie kommt, wenn sie gebraucht wird, spätestens bei
   den Brüchen.
 
+** Block 3: Dezimalzahlen (24.12.2026)
+- Lean: =lean/Kern/Dezimal.lean=, 16 Sätze, alle im Pamphlet nummeriert (11.1 bis 15.2),
+  ohne =sorry=.
+- Pamphlet: =decimals/decimals.pdf=, drei Seiten.
+- Grundlage: Eine Dezimalzahl ist ein Paar (z; k) aus Ziffern ohne Komma und Stellenzahl,
+  „gleich“ heißt gleich nach dem Angleichen. Brüche braucht es dafür nicht. Die Taktik
+  =grind= aus dem Lean-Kern rechnet die Gleichungen mit Zehnerpotenzen aus, so wie =omega=
+  die linearen.
+- Bewiesen sind: Nullen anhängen, Gleichheit ist verlässlich (reflexiv, symmetrisch,
+  transitiv), Angleichen, ganze Zahlen sind Dezimalzahlen, Vergleichen (mit gleicher
+  Stellenzahl, Angleichen ändert nichts, mehr Stellen heißt nicht größer), Komma unter
+  Komma, plus und mal hängen nicht von der Schreibweise ab, Rechengesetze, Komma verschieben
+  bei mal 10, mal macht nicht immer größer, beim Teilen das Komma in beiden verschieben, ein
+  Drittel ist keine Dezimalzahl.
+- Nicht dabei: Runden, die Ziffern selbst (die schriftlichen Verfahren laufen über die
+  ganze Zahl z), Division mit Rest bei Dezimalzahlen.
+
 ** Prüfen
 #+begin_src sh
 cd foundations/lean
@@ -94,11 +111,31 @@ nix shell nixpkgs#lean4 -c lake env lean Pruefung.lean   # Axiome je Satz, Beisp
 #+end_src
 
 ** Nächste Blöcke, Vorschlag
-1. Block 3: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
-   Geltungsbereich.
-2. Block 4: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
-3. Block 5: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
-4. Block 6: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
+1. Block 4: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
+2. Block 5: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl. Der Lean-Kern
+   hat =Rat=, es geht weiter ohne Mathlib. Zwei Sätze gehören hinein: Ein gekürzter Bruch ist
+   genau dann eine endliche Dezimalzahl, wenn sein Nenner nur die Primfaktoren 2 und 5 hat
+   (weil 10 = 2 · 5; Satz 15.2 ist der kleinste Fall), und jeder Bruch hat eine periodische
+   Dezimaldarstellung.
+3. Block 6: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
+4. Danach Schulalgebra in ℚ (Terme, Gleichungen, Prozent) und der Satz, dass √2 kein Bruch
+   ist.
+
+** Die Weiche bei ℝ
+Neue Axiome braucht es nie: Mathlib konstruiert ℝ (über Cauchy-Folgen) und alles Weitere
+(Wurzeln, π, e, Funktionen) ohne eigenes Axiom, ohne =sorry=, auf denselben drei
+Lean-Axiomen. Teuer wird ℝ durch die Arbeit (Grenzwerte, nichts mehr mit =#eval=
+nachrechenbar), nicht durch Axiome. Zu entscheiden, wenn wir dort sind:
+- ℝ selbst konstruieren (Hunderte Hilfssätze),
+- Mathlib übernehmen (volle Garantie, aber groß, an eine Version gebunden, Gigabytes),
+- im Pamphlet ℝ als Kasten mit Axiomen (vollständiger angeordneter Körper) wie bei Peano,
+  in Lean belegt durch Mathlib.
+Transzendente Zahlen (π, e) nur nennen, nicht beweisen. Geometrie ist eine eigene Weiche:
+synthetisch (Hilbert) mit eigenen Axiomen oder analytisch in ℝ², sicher ist ein Modell in ℝ².
+
+** Hier weiter
+Stand 24.12.2026: Blöcke 1 bis 3 sind fertig, veröffentlicht unter „Kern (in Arbeit)“.
+Nächster Schritt ist Block 4 (Teilbarkeit). Offene Wünsche aus dem Gegenlesen gibt es keine.
 
 Danach erst die Brücke ins Buch: Jedes Merkblatt bekommt eine Zeile mit den Sätzen, auf
 denen seine Regeln ruhen.

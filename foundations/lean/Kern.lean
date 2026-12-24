@@ -5,3 +5,4 @@ import Kern.Subtraktion
 import Kern.Multiplikation
 import Kern.Division
 import Kern.Ganz
+import Kern.Dezimal

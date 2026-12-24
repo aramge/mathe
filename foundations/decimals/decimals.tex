@@ -1,0 +1,161 @@
+% Kern, Block 3: Dezimalzahlen. Die deutsche Fassung der Sätze aus
+% foundations/lean/Kern/Dezimal.lean. Jeder Satz trägt den Namen seines Lean-Satzes; geprüft
+% ist der Lean-Satz, nicht dieser Text. Die Nummern schließen an Block 2 an. Hintergrund in
+% foundations/notes.org.
+\documentclass[11pt,a4paper]{article}
+\input{praeambel}
+\usepackage[top=14mm,bottom=14mm,left=22mm,right=22mm]{geometry}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\pagestyle{empty}
+\input{fusszeile}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex}
+
+\definecolor{akzent}{HTML}{1F5F8B}
+\definecolor{grauton}{HTML}{6B7280}
+\definecolor{warnung}{HTML}{B45309}
+
+\newcommand{\satz}[3]{% #1 Nummer, #2 Titel, #3 Lean-Name
+  \par\medskip\textbf{\color{akzent}Satz #1 \enspace #2}\hfill
+  {\footnotesize\color{grauton}\texttt{#3}}\par\nopagebreak}
+\newcommand{\definition}[1]{\par\medskip\textbf{Definition\enspace #1}\par\nopagebreak}
+\newcommand{\vereinbarung}[1]{\par\medskip\textbf{Vereinbarung\enspace #1}\par\nopagebreak}
+\newcommand{\lernhilfe}[2]{\item \textbf{#1} \textendash\ #2}
+\newcommand{\dez}[2]{(#1;\,#2)}% Paar aus Ziffern und Stellenzahl
+
+\begin{document}
+
+{\Large\bfseries Kern, Block 3: Dezimalzahlen}\par
+\smallskip
+{\color{grauton}Was hier steht, ist bewiesen. Was im Buch dazukommt, ist Lernhilfe.}\par
+\smallskip
+{\small\color{warnung}\textbf{In Arbeit.} Dritter Block eines Versuchs. Die Nummern schließen an Block 2 an.\\
+  Die Lean-Beweise: \texttt{github.com/aramge/mathe},
+  Datei \texttt{foundations/lean/Kern/Dezimal.lean}.}
+
+\section*{Woraus alles folgt}
+
+Grundlage sind die ganzen Zahlen aus Block 2. Brüche braucht es nicht; sie kommen in Block 5.
+
+\definition{Dezimalzahl}
+Eine Dezimalzahl ist ein Paar $\dez{z}{k}$ aus einer ganzen Zahl $z$, den Ziffern ohne Komma,
+und einer natürlichen Zahl $k$, der Zahl der Stellen nach dem Komma. $3{,}75$ ist das Paar
+$\dez{375}{2}$, also $375$ Hundertstel; $-0{,}5$ ist $\dez{-5}{1}$. Das Semikolon trennt, weil
+das Komma schon vergeben ist.
+
+\definition{Gleich und kleiner}
+Zwei Dezimalzahlen vergleicht man, nachdem man sie auf gleich viele Stellen gebracht hat:
+$\dez{z}{k} = \dez{z'}{k'}$ heißt $z\cdot 10^{k'} = z'\cdot 10^{k}$, und
+$\dez{z}{k} < \dez{z'}{k'}$ heißt $z\cdot 10^{k'} < z'\cdot 10^{k}$. So ist $3{,}5 = 3{,}50$,
+obwohl die Paare $\dez{35}{1}$ und $\dez{350}{2}$ verschieden sind.
+
+\definition{Plus, minus, mal}
+Plus: beide Zahlen durch angehängte Nullen auf die größere Stellenzahl bringen, dann die Ziffern
+addieren. Minus: plus die Gegenzahl, wobei die Gegenzahl von $\dez{z}{k}$ das Paar
+$\dez{-z}{k}$ ist. Mal: die Ziffern ohne Komma malnehmen, die Stellen nach dem Komma
+zusammenzählen, $\dez{z}{k}\cdot\dez{z'}{k'} = \dez{z\cdot z'}{k+k'}$.
+
+Die Beweise rechnen meist mit der Taktik \texttt{grind}: ausmultiplizieren, zusammenfassen,
+Voraussetzungen einsetzen, wie auf dem Papier. Wie \texttt{omega} in Block 1 liefert sie einen
+Beweis, den Lean prüft.
+
+\section*{11\quad Gleichheit}
+
+\satz{11.1}{Nullen anhängen}{nullen\_anhaengen}
+Hinten angehängte Nullen ändern eine Dezimalzahl nicht: $3{,}5 = 3{,}50 = 3{,}500$.
+
+\satz{11.2}{Gleich ist verlässlich}{gleich\_verlaesslich}
+Jede Dezimalzahl ist sich selbst gleich. Ist $a = b$, so ist $b = a$. Ist $a = b$ und $b = c$,
+so ist $a = c$. Das ist nicht selbstverständlich, weil „gleich“ hier definiert ist; ohne diesen
+Satz dürfte man nicht in Ketten umformen.
+
+\satz{11.3}{Angleichen}{angleichen}
+Zwei Dezimalzahlen lassen sich durch angehängte Nullen auf gleich viele Stellen bringen, nämlich
+auf die Stellenzahl der längeren: $2{,}4$ und $0{,}125$ werden $2{,}400$ und $0{,}125$.
+
+\satz{11.4}{Ganze Zahlen sind Dezimalzahlen}{ganz\_ist\_dezimal}
+Die ganze Zahl $m$ ist das Paar $\dez{m}{0}$. Gleichheit, plus und mal sind für solche Paare
+dieselben wie in den ganzen Zahlen. Darum gelten Block 1 und Block 2 weiter.
+
+\section*{12\quad Vergleichen}
+
+\satz{12.1}{Vergleichen bei gleich vielen Stellen}{vergleich\_gleiche\_stellen}
+Haben beide Zahlen gleich viele Stellen nach dem Komma, vergleicht man die Ziffern wie ganze
+Zahlen: $0{,}45 < 0{,}50$, weil $45 < 50$.
+
+\satz{12.2}{Angleichen ändert den Vergleich nicht}{vergleich\_angleichen}
+Ersetzt man beide Zahlen durch gleiche, bleibt die kleinere die kleinere. Mit 11.3 und 12.1
+kann man also zwei Dezimalzahlen immer vergleichen: angleichen, dann die Ziffern vergleichen.
+
+\satz{12.3}{Mehr Stellen heißt nicht größer}{mehr\_stellen\_nicht\_groesser}
+$0{,}45 < 0{,}5$, obwohl $0{,}45$ mehr Ziffern hat und $45 > 5$ ist.
+
+\section*{13\quad Plus und minus}
+
+\satz{13.1}{Komma unter Komma}{komma\_unter\_komma}
+Bei gleich vielen Stellen addiert und subtrahiert man die Ziffern wie ganze Zahlen, und das
+Komma bleibt, wo es ist: $3{,}50 - 1{,}25 = 2{,}25$, weil $350 - 125 = 225$. Schriftlich
+gerechnet wird also wie in Block 1 und Block 2; fehlende Stellen füllt man nach 11.1 mit Nullen
+auf.
+
+\satz{13.2}{Plus hängt nicht von der Schreibweise ab}{plus\_schreibweise}
+Ersetzt man die Summanden durch gleiche, ist auch die Summe gleich: Ob man $3{,}5$ oder
+$3{,}50$ schreibt, ändert das Ergebnis nicht.
+
+\satz{13.3}{Rechengesetze für plus}{plus\_gesetze}
+$a + b = b + a$ und $(a + b) + c = a + (b + c)$.
+
+\section*{14\quad Mal}
+
+\satz{14.1}{Mal hängt nicht von der Schreibweise ab}{mal\_schreibweise}
+Ersetzt man die Faktoren durch gleiche, ist auch das Produkt gleich: $0{,}5\cdot 1{,}2 = 0{,}60$
+und $0{,}50\cdot 1{,}2 = 0{,}600$, obwohl beim zweiten eine Stelle mehr gezählt wird.
+
+\satz{14.2}{Rechengesetze für mal}{mal\_gesetze}
+$a\cdot b = b\cdot a$, $(a\cdot b)\cdot c = a\cdot(b\cdot c)$ und
+$a\cdot(b + c) = a\cdot b + a\cdot c$.
+
+\satz{14.3}{Komma verschieben}{mal\_zehn}
+Mal $10$ rückt das Komma eine Stelle nach rechts: $10\cdot 3{,}75 = 37{,}5$. Mehrmals
+angewandt: mal $10^n$ rückt es $n$ Stellen nach rechts.
+
+\satz{14.4}{Mal macht nicht immer größer}{mal\_nicht\_immer\_groesser}
+Ist $a < 1$ und $b > 0$, so ist $a\cdot b < b$: $0{,}5\cdot 8 = 4$.
+
+\section*{15\quad Teilen}
+
+\satz{15.1}{Beim Teilen das Komma in beiden Zahlen verschieben}{teilen\_komma\_verschieben}
+$x$ ist genau dann das Ergebnis von $a : b$, also $x\cdot b = a$, wenn es das Ergebnis von
+$(10\cdot a) : (10\cdot b)$ ist. So wird aus $1{,}5 : 0{,}25$ erst $15 : 2{,}5$, dann
+$150 : 25 = 6$, und gerechnet wird wie in Block 1.
+
+\satz{15.2}{Ein Drittel ist keine Dezimalzahl}{drittel\_keine\_dezimalzahl}
+Keine Dezimalzahl ergibt mal $3$ genau $1$. Der Grund: Jede Zehnerpotenz lässt beim Teilen
+durch $3$ den Rest $1$, ist also kein Vielfaches von $3$. Die Division $1 : 3 = 0{,}333\ldots$
+bricht darum nicht ab. Dafür braucht es Brüche (Block 5).
+
+\needspace{0.42\textheight}% Lernhilfen nicht über den Seitenumbruch teilen
+\section*{Welche Lernhilfe auf welchem Satz ruht}
+
+\begin{itemize}[leftmargin=5mm,itemsep=0.1ex]
+\lernhilfe{Stellenwerttafel mit Zehnteln, Hundertsteln}{Definition Dezimalzahl: $\dez{375}{2}$
+  sind $375$ Hundertstel, in der Tafel $3$ E, $7$ z, $5$ h.}
+\lernhilfe{„Nullen anhängen, dann vergleichen“}{Sätze 11.1, 11.3, 12.1 und 12.2. Satz 12.3
+  zeigt, warum man nicht die Ziffern ohne Angleichen vergleicht.}
+\lernhilfe{„Komma unter Komma“}{Sätze 13.1 und 11.1: Leere Stellen sind Nullen.}
+\lernhilfe{„Nachkommastellen zusammenzählen“}{Definition Mal und Satz 14.1: Man muss die Nullen
+  am Ende nicht vorher streichen.}
+\lernhilfe{„Null anhängen heißt mal 10“}{Gilt nur ohne Komma. Bei Dezimalzahlen ändert eine
+  angehängte Null nichts (Satz 11.1); mal 10 verschiebt das Komma (Satz 14.3).}
+\lernhilfe{„Komma im Teiler weg, im anderen mit“}{Satz 15.1, so oft angewandt, bis der Teiler
+  ganz ist.}
+\end{itemize}
+
+Die Regel „Malnehmen macht größer“ stimmt in den natürlichen Zahlen, solange kein Faktor $0$ oder $1$ ist, und
+verliert hier ihren Geltungsbereich (Satz 14.4). Ebenso „längere Zahl ist größer“
+(Satz 12.3). Beide sind keine Fehler im Kopf, sondern Regeln aus Block 1, die zu weit getragen
+werden.
+
+\end{document}
