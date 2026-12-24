@@ -27,6 +27,7 @@
   \par\medskip\textbf{\color{akzent}Satz #1 \enspace #2}\hfill
   {\footnotesize\color{grauton}\texttt{#3}}\par\nopagebreak}
 \newcommand{\definition}[1]{\par\medskip\textbf{Definition\enspace #1}\par\nopagebreak}
+\newcommand{\vereinbarung}[1]{\par\medskip\textbf{Vereinbarung\enspace #1}\par\nopagebreak}
 \newcommand{\lernhilfe}[2]{\item \textbf{#1} \textendash\ #2}
 
 \begin{document}
@@ -62,6 +63,13 @@ sind P1 bis P5 keine eigens angenommenen Axiome, sondern folgen aus der Definiti
 \texttt{Nat} als induktivem Typ. Welche Axiome Lean selbst für jeden Satz braucht, gibt
 \texttt{Pruefung.lean} aus.
 
+\vereinbarung{Wie man Formeln liest}
+Klammern zuerst. Sonst Punkt vor Strich: $\cdot$ und $:$ binden stärker als $+$ und $-$, also
+heißt $d_0 + 10\cdot d_1$ dasselbe wie $d_0 + (10\cdot d_1)$. Gleichrangige Zeichen von links
+nach rechts: $a - b - c = (a - b) - c$. Das ist eine Schreibweise, kein Satz; zu beweisen gibt
+es nichts. Lean liest Formeln nach denselben Regeln, darum sagen die Sätze hier und dort
+dasselbe.
+
 \section*{1\quad Stellenwert}
 
 \definition{Ziffernfolge und Wert}
@@ -82,6 +90,7 @@ Der Wert der Ziffern von $n$ ist $n$.
 Jede Stelle der Ziffern von $n$ ist eine der Ziffern $0$ bis $9$.
 
 \satz{1.3}{Keine führende Null}{ziffern\_normiert}
+Die höchste Stelle der Ziffern von $n$ ist nie $0$.
 
 \satz{1.4}{Eindeutigkeit}{ziffern\_wert}
 Eine Ziffernfolge aus Ziffern und ohne führende Null ist die einzige Schreibweise ihrer
@@ -128,6 +137,7 @@ Ergebnis die Differenz. Es kann führende Nullen haben ($1000 - 1$ ergibt $0999$
 streicht man nach Satz 1.6.
 
 \satz{3.3}{Jede Stelle ist eine Ziffer}{subtrahiere\_ziffern}
+Ist die obere Zahl aus Ziffern, so ist jede Stelle des Ergebnisses eine der Ziffern $0$ bis $9$.
 
 In der Schule wird die geliehene $1$ oft oben an der nächsten Stelle abgezogen
 (\emph{Entbündeln}) statt unten dazugezählt. Dass beide Wege dieselben Ziffern liefern, ist
@@ -140,6 +150,8 @@ Von der Einerstelle an: Ziffer mal Ziffer plus Übertrag. Die Einerziffer kommt 
 der Zehner ist der Übertrag der nächsten Stelle.
 
 \satz{4.1}{Mal eine Ziffer rechnet richtig}{wert\_malZiffer}
+Das Ergebnis hat den Wert Übertrag $+$ Ziffer $\cdot$ Zahl. Mit Anfangsübertrag $0$ ist das das
+Produkt.
 
 \satz{4.2}{Das Einmaleins reicht, der Übertrag ist höchstens 8}{malZiffer\_ziffern}
 An jeder Stelle steht höchstens $9\cdot 9 + 8 = 89$. Der nächste Übertrag ist also wieder
@@ -154,6 +166,8 @@ Das Ergebnis ist das Produkt. Das Einrücken um eine Stelle ist Satz 1.5: Eine S
 heißt mal $10$.
 
 \satz{4.4}{Jede Stelle ist eine Ziffer}{multipliziere\_ziffern}
+Sind beide Faktoren aus Ziffern, so ist jede Stelle des Ergebnisses eine Ziffer. Das folgt aus
+4.2 für die Zeilen und 2.2 für ihre Summe.
 
 Im Beweis beginnen die Zeilen mit der Einerziffer des zweiten Faktors; auf dem Papier beginnt
 man meist mit der höchsten. Das vertauscht nur die Summanden. Dass dabei dasselbe herauskommt,
@@ -192,6 +206,7 @@ Darum ist jede Stelle des Ergebnisses eine Ziffer.
 \satz{5.7}{Ergebnis}{schriftlich\_geteilt}
 Mit Anfangsrest $0$ liefert das Verfahren genau Quotient und Rest von Satz 5.1.
 
+\clearpage
 \section*{Welche Lernhilfe auf welchem Satz ruht}
 
 \begin{itemize}[leftmargin=5mm,itemsep=0.1ex]

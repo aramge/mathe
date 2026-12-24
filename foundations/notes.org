@@ -26,6 +26,12 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
 * Wo die Garantie aufhört
 - *Übersetzung*: Lean prüft den Beweis, aber nicht, ob der deutsche Satz dasselbe sagt wie
   der formale. Gegenlesen muss man nur die Aussage, meist eine Zeile, nie den Beweis.
+  Dazu gehört, wie man Formeln liest: Punkt vor Strich, gleichrangige Zeichen von links, das
+  Vorzeichen-Minus bindet schwächer als die Potenz (−3⁴ = −(3⁴) = −81), aber stärker als
+  Punkt und Strich (Lean liest −a·b als (−a)·b, was nach Satz 8.1 gleich −(a·b) ist). Lean
+  liest genauso; im Pamphlet steht es als „Vereinbarung“ vor der ersten Formel (seit
+  24.12.2026, nach zwei Hinweisen beim Gegenlesen: Punkt vor Strich fehlte, und meine erste
+  Fassung der Vorzeichenregel hätte −3⁴ falsch gelesen).
 - *Lernhilfen vereinfachen*: „Null anhängen heißt mal 10“ stimmt nur bei natürlichen Zahlen.
   Solche Regeln bekommen im Kern einen Satz mit genauem Geltungsbereich, und das Buch nennt
   diesen Bereich. Viele Schülerfehler sind genau das: eine Regel außerhalb ihres
@@ -60,6 +66,21 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
 - Der Aufwand war kleiner als erwartet: Der Lean-Kern ohne Bibliothek (mit der Taktik
   =omega=) trägt den Schulstoff gut. Drei Beweisschritte brauchten einen zweiten Anlauf.
 
+** Block 2: Ganze Zahlen (24.12.2026)
+- Lean: =lean/Kern/Ganz.lean=, 14 Sätze, alle im Pamphlet nummeriert (6.1 bis 9.2), ohne
+  =sorry=. Die Nummern schließen an Block 1 an: Der Kern soll am Ende *ein* Dokument sein.
+- Pamphlet: =integers/integers.pdf=, zwei Seiten.
+- Grundlage ist =Int= aus dem Lean-Kern: eine natürliche Zahl oder die Gegenzahl einer
+  positiven. Die Rechengesetze (Vertauschungs-, Verbindungs-, Verteilungsgesetz, Gegenzahl,
+  0 · a = 0) sind dort bewiesen und werden übernommen, im Pamphlet in einem eigenen Kasten.
+- Bewiesen sind: zwei Sorten ganzer Zahlen, Einbettung (Block 1 gilt weiter), jede Zahl hat
+  einen Vorgänger (P3 fällt weg), Gegenzahl und ihre Eindeutigkeit, minus ist plus
+  Gegenzahl, kleinere minus größere, schriftlich minus mit negativem Ergebnis, plus mit
+  Vorzeichen, die drei Vorzeichenregeln beim Malnehmen (8.1 mit dem Tafelbeweis aus dem
+  Verteilungsgesetz), schriftlich mal mit Vorzeichen über Beträge, Ordnung an der 0.
+- Nicht dabei: Division mit Vorzeichen. Sie kommt, wenn sie gebraucht wird, spätestens bei
+  den Brüchen.
+
 ** Prüfen
 #+begin_src sh
 cd foundations/lean
@@ -68,15 +89,11 @@ nix shell nixpkgs#lean4 -c lake env lean Pruefung.lean   # Axiome je Satz, Beisp
 #+end_src
 
 ** Nächste Blöcke, Vorschlag
-1. Block 2: Ganze Zahlen, aus den natürlichen gebaut. Einbettung (ℕ-Sätze gelten weiter,
-   ohne neuen Beweis), Vorzeichenregeln, Betrag, Subtraktion mit negativem Ergebnis. Die
-   schriftlichen Verfahren bleiben die aus Block 1: Man rechnet mit Beträgen und setzt das
-   Vorzeichen danach. Früh, damit die Lücke „untere Zahl nicht größer“ bald geschlossen ist.
-2. Block 3: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
+1. Block 3: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
    Geltungsbereich.
-3. Block 4: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
-4. Block 5: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
-5. Block 6: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
+2. Block 4: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
+3. Block 5: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
+4. Block 6: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
 
 Danach erst die Brücke ins Buch: Jedes Merkblatt bekommt eine Zeile mit den Sätzen, auf
 denen seine Regeln ruhen.

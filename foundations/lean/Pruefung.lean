@@ -36,3 +36,23 @@ open Kern
 #eval subtrahiere 0 [0, 0, 0, 1] [1]       -- [9, 9, 9, 0]: 1000 − 1 = 0999 = 999
 #eval multipliziere [8, 7, 4] [6, 3]       -- [8, 0, 2, 7, 1]: 478 · 36 = 17208
 #eval teile 7 0 [8, 5, 7, 4]               -- ([1, 2, 2, 4], 6): 8574 = 7 · 1224 + 6
+
+-- Block 2: Ganze Zahlen
+#print axioms ganz_oder_gegenzahl
+#print axioms einbettung
+#print axioms vorgaenger
+#print axioms gegenzahl
+#print axioms minus_ist_plus_gegenzahl
+#print axioms kleiner_minus_groesser
+#print axioms schriftlich_minus_ganz
+#print axioms plus_mit_vorzeichen
+#print axioms minus_mal_plus
+#print axioms plus_mal_minus
+#print axioms minus_mal_minus
+#print axioms schriftlich_mal_ganz
+#print axioms links_der_null
+#print axioms spiegeln
+
+#eval (357 : Int) - 834                                        -- -477
+#eval -(wert (subtrahiere 0 (ziffern 834) (ziffern 357)) : Int)  -- -477, nach Satz 7.3
+#eval (-478 : Int) * -36                                       -- 17208

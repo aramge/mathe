@@ -1,0 +1,10 @@
+#+title: Kern, Block 2: Ganze Zahlen
+#+author: Axel Ramge
+
+Das Pamphlet zu Block 2: die Sätze aus =../lean/Kern/Ganz.lean= als deutscher Text, je Satz
+mit dem Namen des Lean-Satzes, dazu eine Liste, welche Lernhilfe auf welchem Satz ruht. Die
+Nummern schließen an Block 1 an (Abschnitte 6 bis 9). Die Idee und der Stand stehen in
+=../notes.org=.
+
+* Herkunft
+Am 24.12.2026 mit Claude entstanden, zugleich mit den Lean-Beweisen.
