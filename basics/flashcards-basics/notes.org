@@ -17,8 +17,8 @@ Karte:
 
 | Spalte    | Inhalt                                                    |
 |-----------+-----------------------------------------------------------|
-| Schüler 1 | Kästchen zum Abhaken                                      |
-| Schüler 2 | Kästchen zum Abhaken                                      |
+| 1         | Kästchen zum Abhaken                                      |
+| 2         | Kästchen zum Abhaken                                      |
 | Nr.       | laufende Nummer, 1 bis 43                                 |
 | Frage     | Vorderseite der Karte, so knapp wie möglich               |
 | Antwort   | Rückseite, rechts hinter der senkrechten Knickkante       |
@@ -46,8 +46,10 @@ sie, weil das Merkblatt mit „Divisor“ arbeitet.
 
 * Entscheidungen
 
-- *Schüler 1, Schüler 2* statt Namen: Das Blatt liegt in =common/= und kann für jede
-  Schülerin genommen werden; auf dem Papier steht kein Name.
+- *Kästchen 1 und 2* ohne Namen: Das Blatt kann für jede Schülerin genommen werden; auf
+  dem Papier steht kein Name. Bis 24.12.2026 hießen sie „Schüler 1“ und „Schüler 2“; seitdem
+  stehen im Kopf nur „1“ und „2“, und eine Legende schlägt vor: 1 = Karte besprochen und
+  erklärt, 2 = Frage nach einigen Wochen sicher gewusst (=tex/lernkarten.tex=).
 - *Faltblatt statt Karten*: Der Lehrer knickt die Antworten nach hinten und fragt ab;
   die Kästchen halten fest, welche Karten schon geschrieben oder sicher sind — was ein
   Haken bedeutet, legt man in der Stunde fest.
