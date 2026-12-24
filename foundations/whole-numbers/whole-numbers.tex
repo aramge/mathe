@@ -1,4 +1,4 @@
-% Kern, Block 1: Ganze Zahlen schriftlich. Die deutsche Fassung der Sätze, die in
+% Kern, Block 1: Natürliche Zahlen schriftlich. Die deutsche Fassung der Sätze, die in
 % foundations/lean/Kern/ maschinell bewiesen sind. Jeder Satz trägt den Namen seines
 % Lean-Satzes; geprüft ist der Lean-Satz, nicht dieser Text. Hintergrund in
 % foundations/notes.org.
@@ -31,7 +31,7 @@
 
 \begin{document}
 
-{\Large\bfseries Kern, Block 1: Ganze Zahlen schriftlich}\par
+{\Large\bfseries Kern, Block 1: Natürliche Zahlen schriftlich}\par
 \smallskip
 {\color{grauton}Was hier steht, ist bewiesen. Was im Buch dazukommt, ist Lernhilfe.}\par
 \smallskip
@@ -50,6 +50,11 @@
   für alle Zahlen (Induktion).}{Nat.rec}
 \end{itemize}
 \end{axiomkasten}
+
+Das sind die natürlichen Zahlen $0, 1, 2, 3, \dots$\,. Negative Zahlen gibt es hier noch nicht: P3
+schließt sie aus, denn $0$ hätte sonst den Vorgänger $-1$. Darum verlangt die Subtraktion in
+Abschnitt 3, dass die untere Zahl nicht größer ist als die obere. Die ganzen Zahlen kommen in
+Block 2.
 
 Addition, Multiplikation und Division mit Rest sind darauf Schritt für Schritt erklärt. Mehr
 wird nicht vorausgesetzt. Die Beweise führt der Beweisprüfer Lean, ohne fremde Bibliothek. Dort
@@ -83,7 +88,7 @@ Eine Ziffernfolge aus Ziffern und ohne führende Null ist die einzige Schreibwei
 Zahl. Zwei verschiedene solche Folgen bezeichnen verschiedene Zahlen.
 
 \satz{1.5}{Null anhängen}{wert\_null\_anhaengen}
-Schreibt man rechts eine $0$ an, so wird die Zahl zehnmal so groß. Der Satz gilt für ganze
+Schreibt man rechts eine $0$ an, so wird die Zahl zehnmal so groß. Der Satz gilt für natürliche
 Zahlen; über Kommazahlen sagt er nichts. Die kommen erst in einem späteren Block.
 
 \satz{1.6}{Führende Null streichen}{wert\_fuehrende\_null}
@@ -204,8 +209,8 @@ Mit Anfangsrest $0$ liefert das Verfahren genau Quotient und Rest von Satz 5.1.
   man liest ab statt zu raten.}
 \lernhilfe{Probe durch Malnehmen}{Sätze 5.3 und 5.2: Stimmt Teiler $\cdot$ Ergebnis $+$ Rest
   und ist der Rest kleiner als der Teiler, so ist das Ergebnis richtig, und nur dann.}
-\lernhilfe{„Null anhängen heißt mal 10“}{Satz 1.5, aber nur für ganze Zahlen.}
-\lernhilfe{Führende Nullen weglassen}{Satz 1.6.}
+\lernhilfe{„Null anhängen heißt mal 10“, „führende Nullen weglassen“}{Sätze 1.5 und 1.6,
+  hier für natürliche Zahlen. Bei Kommazahlen gilt „Null anhängen“ nicht.}
 \end{itemize}
 
 \end{document}

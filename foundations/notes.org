@@ -26,7 +26,7 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
 * Wo die Garantie aufhört
 - *Übersetzung*: Lean prüft den Beweis, aber nicht, ob der deutsche Satz dasselbe sagt wie
   der formale. Gegenlesen muss man nur die Aussage, meist eine Zeile, nie den Beweis.
-- *Lernhilfen vereinfachen*: „Null anhängen heißt mal 10“ stimmt nur bei ganzen Zahlen.
+- *Lernhilfen vereinfachen*: „Null anhängen heißt mal 10“ stimmt nur bei natürlichen Zahlen.
   Solche Regeln bekommen im Kern einen Satz mit genauem Geltungsbereich, und das Buch nennt
   diesen Bereich. Viele Schülerfehler sind genau das: eine Regel außerhalb ihres
   Geltungsbereichs angewandt.
@@ -41,7 +41,7 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
   nie auftauchen.
 
 * Stand
-** Block 1: Ganze Zahlen schriftlich (24.12.2026)
+** Block 1: Natürliche Zahlen schriftlich (24.12.2026)
 - Lean: =lean/Kern/Stellenwert.lean=, =Addition.lean=, =Subtraktion.lean=,
   =Multiplikation.lean=, =Division.lean=. 33 Lean-Sätze, davon 22 im Pamphlet nummeriert,
   alle bewiesen, ohne =sorry=.
@@ -68,11 +68,15 @@ nix shell nixpkgs#lean4 -c lake env lean Pruefung.lean   # Axiome je Satz, Beisp
 #+end_src
 
 ** Nächste Blöcke, Vorschlag
-1. Block 2: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
+1. Block 2: Ganze Zahlen, aus den natürlichen gebaut. Einbettung (ℕ-Sätze gelten weiter,
+   ohne neuen Beweis), Vorzeichenregeln, Betrag, Subtraktion mit negativem Ergebnis. Die
+   schriftlichen Verfahren bleiben die aus Block 1: Man rechnet mit Beträgen und setzt das
+   Vorzeichen danach. Früh, damit die Lücke „untere Zahl nicht größer“ bald geschlossen ist.
+2. Block 3: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
    Geltungsbereich.
-2. Block 3: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
-3. Block 4: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
-4. Block 5: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
+3. Block 4: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
+4. Block 5: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
+5. Block 6: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
 
 Danach erst die Brücke ins Buch: Jedes Merkblatt bekommt eine Zeile mit den Sätzen, auf
 denen seine Regeln ruhen.

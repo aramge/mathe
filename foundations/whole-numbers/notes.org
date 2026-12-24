@@ -1,4 +1,4 @@
-#+title: Kern, Block 1: Ganze Zahlen schriftlich
+#+title: Kern, Block 1: Natürliche Zahlen schriftlich
 #+author: Axel Ramge
 
 Das Pamphlet zu Block 1: die Sätze aus =../lean/Kern/= als deutscher Text, je Satz mit dem
