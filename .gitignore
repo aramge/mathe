@@ -22,3 +22,6 @@ data-*.zip
 
 # Bereitstellung für die Webseite, erzeugt von make publish.
 build/
+
+# Lean: Build-Ausgabe
+.lake/

@@ -1,0 +1,9 @@
+#+title: Kern, Block 1: Ganze Zahlen schriftlich
+#+author: Axel Ramge
+
+Das Pamphlet zu Block 1: die Sätze aus =../lean/Kern/= als deutscher Text, je Satz mit dem
+Namen des Lean-Satzes, dazu eine Liste, welche Lernhilfe auf welchem Satz ruht. Die Idee
+und der Stand stehen in =../notes.org=.
+
+* Herkunft
+Am 24.12.2026 mit Claude entstanden, zugleich mit den Lean-Beweisen.

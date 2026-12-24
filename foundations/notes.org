@@ -1,0 +1,85 @@
+#+title: Kern: bewiesene Grundlagen, darauf die Didaktik
+#+author: Axel Ramge
+
+Die Idee: ein möglichst kurzes Pamphlet, das garantiert fehlerfrei ist, mit allen nötigen
+Herleitungen aus wenigen Axiomen. Darauf kommt bewusst und erkennbar die Didaktik: Lernhilfen
+wie „eine Ziffer je Kästchen“ oder die Vielfachentabelle bei der Division, die Reihenfolge
+des Lernens, Beispiele und Bilder. Was bewiesen ist, ist bewiesen. Was Lernhilfe ist, sieht
+man als Lernhilfe.
+
+* Warum
+Am 24.12.2026 habe ich 19 Erklärvideos eines guten, schulnahen YouTube-Kanals zu Größen und
+Einheiten durchgesehen. Etwa jedes sechste Video hatte einen Fehler, der im Bild stehen
+blieb, darunter Atommassen statt Dichten. Didaktisch waren die Videos stark, fachlich ohne
+Gegenlesen. Mein Merkblattbuch soll beides verlässlich trennen: Die Fachlichkeit wird
+einmal gesichert, und die Didaktik ruht sichtbar darauf.
+
+* Drei Schichten
+1. *Kern, maschinell geprüft*: Lean 4 (=lean/=). Ausgangspunkt sind die natürlichen
+   Zahlen von Lean, der induktive Typ =Nat=, also die Peano-Axiome. Es gibt bewusst *keine*
+   Bibliothek wie Mathlib: Die Grundlage soll klein und überschaubar bleiben. Die Garantie
+   gibt der Compiler, nicht ein Mensch und nicht Claude: Was durchläuft, ist bewiesen.
+2. *Pamphlet*: derselbe Inhalt als deutscher Text, je Block wenige Seiten, jeder Satz mit
+   dem Namen seines Lean-Satzes.
+3. *Buch*: die Merkblätter in =basics/=. Jede Lernhilfe nennt den Satz, auf dem sie ruht.
+
+* Wo die Garantie aufhört
+- *Übersetzung*: Lean prüft den Beweis, aber nicht, ob der deutsche Satz dasselbe sagt wie
+  der formale. Gegenlesen muss man nur die Aussage, meist eine Zeile, nie den Beweis.
+- *Lernhilfen vereinfachen*: „Null anhängen heißt mal 10“ stimmt nur bei ganzen Zahlen.
+  Solche Regeln bekommen im Kern einen Satz mit genauem Geltungsbereich, und das Buch nennt
+  diesen Bereich. Viele Schülerfehler sind genau das: eine Regel außerhalb ihres
+  Geltungsbereichs angewandt.
+- *Einheiten und Stützgrößen*: 1 km = 1000 m ist eine Festlegung (SI), „ein Fußballfeld ist
+  100 m lang“ eine Tatsache über die Welt. Umrechnungen lassen sich beweisen, wenn Größen als
+  Vielfache einer Einheit formalisiert werden. Tatsachen über die Welt brauchen eine Quelle
+  und werden eigens gekennzeichnet.
+- *Reihenfolge*: Der Kern ist logisch geordnet, das Buch didaktisch. Kein Kind fängt mit
+  Peano an. Verweise verbinden beides.
+- *Axiome*: Lean selbst ruht auf =propext=, =Quot.sound= und =Classical.choice=. Die
+  Prüfdatei zeigt je Satz, welche davon er braucht. =sorryAx= (ein unbewiesener Satz) darf
+  nie auftauchen.
+
+* Stand
+** Block 1: Ganze Zahlen schriftlich (24.12.2026)
+- Lean: =lean/Kern/Stellenwert.lean=, =Addition.lean=, =Division.lean=. 22 Lean-Sätze, davon 14 im Pamphlet nummeriert,
+  alle bewiesen, ohne =sorry=.
+- Pamphlet: =whole-numbers/whole-numbers.pdf=, zwei Seiten.
+- Bewiesen sind: Stellenwertdarstellung (gibt es, aus Ziffern, eindeutig), Null anhängen,
+  die schriftliche Addition (rechnet richtig, Übertrag höchstens 1), Division mit Rest
+  (gibt es, eindeutig) und die schriftliche Division (rechnet richtig, die Tabelle mit
+  1·b bis 9·b reicht, Ablesen aus der Tabelle, jeder Rest kleiner als der Teiler).
+- Der Aufwand war kleiner als erwartet: Der Lean-Kern ohne Bibliothek (mit der Taktik
+  =omega=) trägt den Schulstoff gut. Drei Beweisschritte brauchten einen zweiten Anlauf.
+
+** Prüfen
+#+begin_src sh
+cd foundations/lean
+nix shell nixpkgs#lean4 -c lake build            # alle Beweise
+nix shell nixpkgs#lean4 -c lake env lean Pruefung.lean   # Axiome je Satz, Beispiele
+#+end_src
+
+** Nächste Blöcke, Vorschlag
+1. Block 1 ergänzen: schriftlich minus (Entbündeln) und schriftlich mal.
+2. Block 2: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
+   Geltungsbereich.
+3. Block 3: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
+4. Block 4: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
+5. Block 5: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
+
+Danach erst die Brücke ins Buch: Jedes Merkblatt bekommt eine Zeile mit den Sätzen, auf
+denen seine Regeln ruhen.
+
+* Offen
+- Wie sichtbar soll der Kern im Buch sein? Möglich wäre ein Anhang „Warum das stimmt“
+  oder nur Verweise in der Fußzeile.
+- Rechenverfahren, wie sie auf dem Papier stehen (Kästchen, Pfeile), sind nicht
+  formalisiert, sondern nur die Rechnung dahinter. Die Lücke zwischen Bild und Satz bleibt
+  Didaktik.
+- Klasse 5 kennt kein „Einer zuerst“. Im Lean-Kern ist das bequem, im Pamphlet würde ich
+  es darum vielleicht umdrehen.
+
+* Herkunft
+Die Idee kam am 24.12.2026 im Gespräch mit Claude auf, aus der Durchsicht der Erklärvideos
+(siehe „Warum“). Block 1 haben Claude und ich am selben Tag in Lean 4.35 bewiesen und
+gesetzt.
