@@ -41,11 +41,17 @@
 
 \section*{Woraus alles folgt}
 
-Block 1 und die natürlichen Zahlen. Daraus baut Lean die ganzen Zahlen:
+Grundlage sind die natürlichen Zahlen und Block 1. Aus den natürlichen Zahlen baut Lean die
+ganzen:
 
 \definition{Ganze Zahl}
 Eine ganze Zahl ist eine natürliche Zahl $0, 1, 2, \dots$ oder die Gegenzahl $-1, -2, -3,
-\dots$ einer positiven natürlichen Zahl. Plus, mal und „kleiner als“ sind darauf erklärt.
+\dots$ einer positiven natürlichen Zahl. Addition, Multiplikation und die Ordnung („kleiner als“) sind darauf
+erklärt.
+
+\definition{Betrag}
+Der Betrag einer ganzen Zahl ist die natürliche Zahl ohne Vorzeichen: Der Betrag von $n$ und der
+von $-n$ ist $n$. Geschrieben: $|n| = |{-n}| = n$.
 
 \vereinbarung{Das Vorzeichen}
 Es gilt die Vereinbarung aus Block 1 (Klammern zuerst, Punkt vor Strich, sonst von links).
@@ -71,9 +77,10 @@ Die Rechengesetze beweist Lean selbst, ohne fremde Bibliothek. Sie werden hier �
 \satz{6.1}{Zwei Sorten}{ganz\_oder\_gegenzahl}
 Jede ganze Zahl ist eine natürliche Zahl $n$ oder ihre Gegenzahl $-n$.
 
-\satz{6.2}{Natürliche Zahlen rechnen weiter wie vorher}{einbettung}
-Für natürliche Zahlen sind Summe, Produkt und „kleiner gleich“ in den ganzen Zahlen dieselben
-wie in den natürlichen. Darum gilt Block 1 weiter, ohne neuen Beweis.
+\satz{6.2}{Mit natürlichen Zahlen rechnet man wie vorher}{einbettung}
+Rechnet man mit zwei natürlichen Zahlen in den ganzen Zahlen, so erhält man dieselbe Summe und
+dasselbe Produkt wie in den natürlichen Zahlen. Auch ist die eine genau dann kleiner oder gleich
+der anderen, wenn sie es dort ist. Darum gilt Block 1 weiter, ohne neuen Beweis.
 
 \satz{6.3}{Jede ganze Zahl hat einen Vorgänger}{vorgaenger}
 Auch die $0$: Sie ist der Nachfolger von $-1$. Das Axiom P3 gilt hier nicht mehr; genau das ist
@@ -109,7 +116,7 @@ $(-a)\cdot b = -(a \cdot b)$. Der Beweis ist kurz genug für die Tafel:
 also ist $(-a)\cdot b$ nach Satz 6.4 die Gegenzahl von $a\cdot b$.
 
 \satz{8.2}{Plus mal minus gibt minus}{plus\_mal\_minus}
-$a\cdot(-b) = -(a\cdot b)$, mit dem Vertauschungsgesetz aus 8.1.
+$a\cdot(-b) = -(a\cdot b)$. Das folgt aus 8.1 mit dem Vertauschungsgesetz.
 
 \satz{8.3}{Minus mal minus gibt plus}{minus\_mal\_minus}
 $(-a)\cdot(-b) = a\cdot b$: Nach 8.1 und 8.2 ist es $-(-(a\cdot b))$, nach 6.4 also $a\cdot b$.
@@ -126,6 +133,7 @@ $-n \le 0 \le n$ für jede natürliche Zahl $n$.
 \satz{9.2}{Spiegeln an der 0}{spiegeln}
 Ist $a < b$, so ist $-b < -a$. Weil $3 < 5$, ist $-5 < -3$.
 
+\clearpage
 \section*{Welche Lernhilfe auf welchem Satz ruht}
 
 \begin{itemize}[leftmargin=5mm,itemsep=0.1ex]

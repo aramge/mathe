@@ -22,8 +22,9 @@ namespace Kern
 theorem ganz_oder_gegenzahl (a : Int) : ∃ n : Nat, a = n ∨ a = -(n : Int) :=
   Int.eq_nat_or_neg a
 
-/-- **Satz 6.2 (Einbettung)** Natürliche Zahlen rechnen in ℤ wie in ℕ: Plus, mal und
-    „kleiner gleich“ bleiben, was sie waren. Darum gilt Block 1 weiter, ohne neuen Beweis. -/
+/-- **Satz 6.2 (Einbettung)** Mit natürlichen Zahlen rechnet man in ℤ wie in ℕ: Summe und
+    Produkt sind dieselben, und „kleiner oder gleich“ gilt in ℤ genau dann, wenn es in ℕ gilt.
+    Darum gilt Block 1 weiter, ohne neuen Beweis. -/
 theorem einbettung (m n : Nat) :
     ((m + n : Nat) : Int) = m + n ∧ ((m * n : Nat) : Int) = m * n ∧
       ((m : Int) ≤ n ↔ m ≤ n) :=
