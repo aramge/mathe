@@ -42,13 +42,21 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
 
 * Stand
 ** Block 1: Ganze Zahlen schriftlich (24.12.2026)
-- Lean: =lean/Kern/Stellenwert.lean=, =Addition.lean=, =Division.lean=. 22 Lean-Sätze, davon 14 im Pamphlet nummeriert,
+- Lean: =lean/Kern/Stellenwert.lean=, =Addition.lean=, =Subtraktion.lean=,
+  =Multiplikation.lean=, =Division.lean=. 33 Lean-Sätze, davon 22 im Pamphlet nummeriert,
   alle bewiesen, ohne =sorry=.
-- Pamphlet: =whole-numbers/whole-numbers.pdf=, zwei Seiten.
+- Pamphlet: =whole-numbers/whole-numbers.pdf=, drei Seiten.
 - Bewiesen sind: Stellenwertdarstellung (gibt es, aus Ziffern, eindeutig), Null anhängen,
-  die schriftliche Addition (rechnet richtig, Übertrag höchstens 1), Division mit Rest
-  (gibt es, eindeutig) und die schriftliche Division (rechnet richtig, die Tabelle mit
-  1·b bis 9·b reicht, Ablesen aus der Tabelle, jeder Rest kleiner als der Teiler).
+  führende Null streichen, die schriftliche Addition (rechnet richtig, Übertrag höchstens
+  1), die schriftliche Subtraktion (rechnet richtig, einmal leihen reicht), die
+  schriftliche Multiplikation (mal eine Ziffer, Übertrag höchstens 8, Zeilen einrücken ist
+  mal 10), Division mit Rest (gibt es, eindeutig) und die schriftliche Division (rechnet
+  richtig, die Tabelle mit 1·b bis 9·b reicht, Ablesen aus der Tabelle, jeder Rest kleiner
+  als der Teiler).
+- Minus und mal kamen später am selben Tag dazu. Die Subtraktion brauchte einen zweiten
+  Anlauf: Im ersten Entwurf fehlte die Voraussetzung, dass auch die *obere* Zahl aus Ziffern
+  ist, und Lean meldete ein Gegenbeispiel. Dass die untere aus Ziffern sein muss, stand
+  schon drin: Bei einer Stelle 25 unten und 0 oben reicht einmal Leihen nicht.
 - Der Aufwand war kleiner als erwartet: Der Lean-Kern ohne Bibliothek (mit der Taktik
   =omega=) trägt den Schulstoff gut. Drei Beweisschritte brauchten einen zweiten Anlauf.
 
@@ -60,17 +68,22 @@ nix shell nixpkgs#lean4 -c lake env lean Pruefung.lean   # Axiome je Satz, Beisp
 #+end_src
 
 ** Nächste Blöcke, Vorschlag
-1. Block 1 ergänzen: schriftlich minus (Entbündeln) und schriftlich mal.
-2. Block 2: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
+1. Block 2: Dezimalzahlen als Ziffernfolge mit Komma, Komma verschieben = mal 10ᵏ, mit
    Geltungsbereich.
-3. Block 3: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
-4. Block 4: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
-5. Block 5: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
+2. Block 3: Teilbarkeit, ggT, kgV und Teilbarkeitsregeln (Quersumme).
+3. Block 4: Brüche: Kürzen und Erweitern, Rechenregeln, Bruch und Dezimalzahl.
+4. Block 5: Größen als Vielfache einer Einheit, Umrechnungen mit 10, 100, 1000.
 
 Danach erst die Brücke ins Buch: Jedes Merkblatt bekommt eine Zeile mit den Sätzen, auf
 denen seine Regeln ruhen.
 
 * Offen
+- *Entbündeln*: Bewiesen ist die Subtraktion, bei der die geliehene 1 unten zur nächsten
+  Stelle dazukommt. In der Schule zieht man sie oft oben ab (Entbündeln), bei einer 0 oben
+  über mehrere Stellen hinweg (1000 − 1). Dass beide dieselben Ziffern liefern, wäre ein
+  eigener Satz.
+- *Reihenfolge der Zeilen beim Malnehmen*: Der Beweis beginnt mit der Einerziffer des
+  zweiten Faktors, das Papier meist mit der höchsten. Auch das wäre ein eigener Satz.
 - Wie sichtbar soll der Kern im Buch sein? Möglich wäre ein Anhang „Warum das stimmt“
   oder nur Verweise in der Fußzeile.
 - Rechenverfahren, wie sie auf dem Papier stehen (Kästchen, Pfeile), sind nicht

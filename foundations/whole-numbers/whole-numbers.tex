@@ -4,16 +4,23 @@
 % foundations/notes.org.
 \documentclass[11pt,a4paper]{article}
 \input{praeambel}
-\usepackage[top=16mm,bottom=16mm,left=22mm,right=22mm]{geometry}
+\usepackage[top=14mm,bottom=14mm,left=22mm,right=22mm]{geometry}
 \usepackage{enumitem}
+\usepackage[most]{tcolorbox}
 \pagestyle{empty}
 \input{fusszeile}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{1.2ex}
+\setlength{\parskip}{0.6ex}
 
 \definecolor{akzent}{HTML}{1F5F8B}
 \definecolor{grauton}{HTML}{6B7280}
 \definecolor{warnung}{HTML}{B45309}
+
+\newtcolorbox{axiomkasten}{enhanced,breakable=false,colback=akzent!6,colframe=akzent,
+  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  title={\bfseries Die Peano-Axiome},coltitle=white,colbacktitle=akzent,fonttitle=\bfseries}
+\newcommand{\axiom}[3]{% #1 Nummer, #2 Text, #3 Lean
+  \item[\textbf{\color{akzent}#1}] #2\hfill{\footnotesize\color{grauton}\texttt{#3}}}
 
 \newcounter{satz}
 \newcommand{\satz}[3]{% #1 Nummer, #2 Titel, #3 Lean-Name
@@ -28,18 +35,27 @@
 \smallskip
 {\color{grauton}Was hier steht, ist bewiesen. Was im Buch dazukommt, ist Lernhilfe.}\par
 \smallskip
-{\small\color{warnung}\textbf{In Arbeit.} Erster Block eines Versuchs. Die Beweise in Lean stehen
+{\small\color{warnung}\textbf{In Arbeit.} Erster Block eines Versuchs, jetzt mit allen vier Grundrechenarten. Die Beweise in Lean stehen
   öffentlich unter \texttt{github.com/aramge/mathe}, Ordner \texttt{foundations/lean}.}
 
 \section*{Woraus alles folgt}
 
-Es gibt die Zahl $0$, und zu jeder Zahl $n$ gibt es den Nachfolger $n+1$. Verschiedene Zahlen
-haben verschiedene Nachfolger, $0$ ist kein Nachfolger, und was für $0$ gilt und sich von
-jeder Zahl auf ihren Nachfolger überträgt, gilt für alle Zahlen (Peano). Addition,
-Multiplikation und Division mit Rest sind darauf Schritt für Schritt erklärt.
+\begin{axiomkasten}
+\begin{itemize}[leftmargin=9mm,labelsep=2mm,itemsep=0.3ex,topsep=0pt]
+\axiom{P1}{$0$ ist eine Zahl.}{Nat.zero}
+\axiom{P2}{Zu jeder Zahl $n$ gibt es den Nachfolger $n+1$.}{Nat.succ}
+\axiom{P3}{$0$ ist kein Nachfolger.}{Nat.noConfusion}
+\axiom{P4}{Verschiedene Zahlen haben verschiedene Nachfolger.}{Nat.succ.inj}
+\axiom{P5}{Was für $0$ gilt und sich von jeder Zahl auf ihren Nachfolger überträgt, gilt
+  für alle Zahlen (Induktion).}{Nat.rec}
+\end{itemize}
+\end{axiomkasten}
 
-Mehr wird nicht vorausgesetzt. Die Beweise führt der Beweisprüfer Lean, ohne fremde
-Bibliothek. Die Liste der Axiome, auf denen jeder Satz ruht, gibt \texttt{Pruefung.lean} aus.
+Addition, Multiplikation und Division mit Rest sind darauf Schritt für Schritt erklärt. Mehr
+wird nicht vorausgesetzt. Die Beweise führt der Beweisprüfer Lean, ohne fremde Bibliothek. Dort
+sind P1 bis P5 keine eigens angenommenen Axiome, sondern folgen aus der Definition von
+\texttt{Nat} als induktivem Typ. Welche Axiome Lean selbst für jeden Satz braucht, gibt
+\texttt{Pruefung.lean} aus.
 
 \section*{1\quad Stellenwert}
 
@@ -70,6 +86,9 @@ Zahl. Zwei verschiedene solche Folgen bezeichnen verschiedene Zahlen.
 Schreibt man rechts eine $0$ an, so wird die Zahl zehnmal so groß. Der Satz gilt für ganze
 Zahlen; über Kommazahlen sagt er nichts. Die kommen erst in einem späteren Block.
 
+\satz{1.6}{Führende Null streichen}{wert\_fuehrende\_null}
+Eine $0$ als höchste Stelle ändert den Wert nicht: $0999 = 999$.
+
 \section*{2\quad Schriftlich plus}
 
 \definition{Das Verfahren}
@@ -85,13 +104,63 @@ ist das die Summe.
 Sind beide Zahlen aus Ziffern, so steht an keiner Stelle mehr als $9+9+1 = 19$. Der Übertrag
 bleibt also $0$ oder $1$, und jede Stelle des Ergebnisses ist eine Ziffer.
 
-\section*{3\quad Division mit Rest, schriftlich teilen}
+\section*{3\quad Schriftlich minus}
 
-\satz{3.1}{Division mit Rest}{division\_mit\_rest}
+\definition{Das Verfahren}
+Von der Einerstelle an: Ist die obere Ziffer mindestens so groß wie die untere Ziffer plus
+die geliehene $1$, wird abgezogen. Sonst leiht man einen Zehner: Die obere Ziffer bekommt $10$
+dazu, und an der nächsten Stelle ist $1$ mehr abzuziehen. Fehlt der unteren Zahl eine Stelle,
+zählt sie als $0$.
+
+\satz{3.1}{Einmal leihen reicht}{einmal\_leihen\_reicht}
+Die untere Ziffer ist höchstens $9$, die geliehene $1$ höchstens $1$, zusammen höchstens $10$.
+Nach dem Leihen hat die obere Ziffer mindestens $10$, es reicht also immer. Die geliehene $1$
+bleibt $0$ oder $1$.
+
+\satz{3.2}{Das Verfahren rechnet richtig}{wert\_subtrahiere, schriftlich\_minus}
+Sind beide Zahlen aus Ziffern und ist die untere nicht größer als die obere, so ist das
+Ergebnis die Differenz. Es kann führende Nullen haben ($1000 - 1$ ergibt $0999$); die
+streicht man nach Satz 1.6.
+
+\satz{3.3}{Jede Stelle ist eine Ziffer}{subtrahiere\_ziffern}
+
+In der Schule wird die geliehene $1$ oft oben an der nächsten Stelle abgezogen
+(\emph{Entbündeln}) statt unten dazugezählt. Dass beide Wege dieselben Ziffern liefern, ist
+hier noch nicht bewiesen.
+
+\section*{4\quad Schriftlich mal}
+
+\definition{Mal eine Ziffer}
+Von der Einerstelle an: Ziffer mal Ziffer plus Übertrag. Die Einerziffer kommt ins Ergebnis,
+der Zehner ist der Übertrag der nächsten Stelle.
+
+\satz{4.1}{Mal eine Ziffer rechnet richtig}{wert\_malZiffer}
+
+\satz{4.2}{Das Einmaleins reicht, der Übertrag ist höchstens 8}{malZiffer\_ziffern}
+An jeder Stelle steht höchstens $9\cdot 9 + 8 = 89$. Der nächste Übertrag ist also wieder
+höchstens $8$, und jede Stelle des Ergebnisses ist eine Ziffer.
+
+\definition{Das Verfahren}
+Für jede Ziffer des zweiten Faktors eine Zeile: der erste Faktor mal diese Ziffer. Jede Zeile
+rückt eine Stelle weiter, und alle Zeilen werden schriftlich addiert.
+
+\satz{4.3}{Das Verfahren rechnet richtig}{wert\_multipliziere, schriftlich\_mal}
+Das Ergebnis ist das Produkt. Das Einrücken um eine Stelle ist Satz 1.5: Eine Stelle weiter
+heißt mal $10$.
+
+\satz{4.4}{Jede Stelle ist eine Ziffer}{multipliziere\_ziffern}
+
+Im Beweis beginnen die Zeilen mit der Einerziffer des zweiten Faktors; auf dem Papier beginnt
+man meist mit der höchsten. Das vertauscht nur die Summanden. Dass dabei dasselbe herauskommt,
+folgt aus dem Vertauschungs- und dem Verbindungsgesetz, ist hier aber nicht eigens bewiesen.
+
+\section*{5\quad Division mit Rest, schriftlich teilen}
+
+\satz{5.1}{Division mit Rest}{division\_mit\_rest}
 Zu jeder Zahl $a$ und jedem Teiler $b > 0$ gibt es $q$ und $r$ mit
 $a = b\cdot q + r$ und $r < b$.
 
-\satz{3.2}{Quotient und Rest sind eindeutig}{division\_eindeutig}
+\satz{5.2}{Quotient und Rest sind eindeutig}{division\_eindeutig}
 Gilt $a = b\cdot q + r$ mit $r < b$, so sind $q$ und $r$ genau der Quotient und der Rest von
 $a : b$.
 
@@ -100,35 +169,43 @@ Der Dividend wird von links gelesen. Je Schritt: Rest mal $10$ plus die nächste
 („herunterholen“). Wie oft $b$ hineinpasst, ist die nächste Ziffer des Ergebnisses, was übrig
 bleibt, der neue Rest.
 
-\satz{3.3}{Das Verfahren rechnet richtig}{teile\_richtig}
+\satz{5.3}{Das Verfahren rechnet richtig}{teile\_richtig}
 Am Ende gilt Teiler $\cdot$ Ergebnis $+$ Rest $=$ Dividend.
 
-\satz{3.4}{Die Tabelle der Vielfachen reicht}{ziffer\_des\_quotienten}
+\satz{5.4}{Die Tabelle der Vielfachen reicht}{ziffer\_des\_quotienten}
 Ist der Rest kleiner als $b$ und die heruntergeholte Stelle eine Ziffer, so ist die nächste
 Ziffer des Ergebnisses höchstens $9$: Denn $10\cdot r + d \le 10\cdot(b-1) + 9 < 10\cdot b$.
 Man braucht nie mehr als $1\cdot b$ bis $9\cdot b$.
 
-\satz{3.5}{Ablesen aus der Tabelle}{tabelle\_ablesen}
+\satz{5.5}{Ablesen aus der Tabelle}{tabelle\_ablesen}
 Die nächste Ziffer ist das größte $k$ mit $k\cdot b \le x$: die größte Zeile der Tabelle, die
 nicht über die Zahl $x$ hinausgeht.
 
-\satz{3.6}{Jeder Rest unterwegs ist kleiner als der Teiler}{teile\_ziffern}
+\satz{5.6}{Jeder Rest unterwegs ist kleiner als der Teiler}{teile\_ziffern}
 Darum ist jede Stelle des Ergebnisses eine Ziffer.
 
-\satz{3.7}{Ergebnis}{schriftlich\_geteilt}
-Mit Anfangsrest $0$ liefert das Verfahren genau Quotient und Rest von Satz 3.1.
+\satz{5.7}{Ergebnis}{schriftlich\_geteilt}
+Mit Anfangsrest $0$ liefert das Verfahren genau Quotient und Rest von Satz 5.1.
 
 \section*{Welche Lernhilfe auf welchem Satz ruht}
 
-\begin{itemize}[leftmargin=5mm,itemsep=0.6ex]
-\lernhilfe{Eine Ziffer je Kästchen}{Sätze 1.2 und 2.2, im Ergebnis der Division 3.6: Es
-  entsteht nie eine Stelle über $9$, also passt jede in ein Kästchen.}
-\lernhilfe{Übertrag klein darüberschreiben}{Satz 2.2: Es ist immer eine $1$ oder nichts.}
-\lernhilfe{Vielfachentabelle neben der Division}{Sätze 3.4 und 3.5: neun Zeilen reichen, und
+\begin{itemize}[leftmargin=5mm,itemsep=0.1ex]
+\lernhilfe{Eine Ziffer je Kästchen}{Sätze 1.2, 2.2, 3.3, 4.2, 4.4 und 5.6: Bei keinem der
+  vier Verfahren entsteht eine Stelle über $9$, also passt jede in ein Kästchen.}
+\lernhilfe{Übertrag klein darüberschreiben}{Satz 2.2: Beim Addieren ist es immer eine $1$ oder
+  nichts, beim Malnehmen nach Satz 4.2 eine Ziffer bis $8$.}
+\lernhilfe{Geliehene 1 klein notieren}{Satz 3.1: Es ist immer eine $1$ oder nichts.}
+\lernhilfe{Probe durch Addieren}{Satz 3.2: Ergebnis $+$ untere Zahl $=$ obere Zahl.}
+\lernhilfe{Einmaleins auswendig}{Satz 4.2: Mehr als Ziffer mal Ziffer kommt beim
+  schriftlichen Malnehmen nie vor.}
+\lernhilfe{Zeilen eine Stelle einrücken}{Sätze 4.3 und 1.5. Wer die $0$ hinschreibt, statt
+  einzurücken, rechnet dasselbe.}
+\lernhilfe{Vielfachentabelle neben der Division}{Sätze 5.4 und 5.5: neun Zeilen reichen, und
   man liest ab statt zu raten.}
-\lernhilfe{Probe durch Malnehmen}{Sätze 3.3 und 3.2: Stimmt Teiler $\cdot$ Ergebnis $+$ Rest
+\lernhilfe{Probe durch Malnehmen}{Sätze 5.3 und 5.2: Stimmt Teiler $\cdot$ Ergebnis $+$ Rest
   und ist der Rest kleiner als der Teiler, so ist das Ergebnis richtig, und nur dann.}
 \lernhilfe{„Null anhängen heißt mal 10“}{Satz 1.5, aber nur für ganze Zahlen.}
+\lernhilfe{Führende Nullen weglassen}{Satz 1.6.}
 \end{itemize}
 
 \end{document}

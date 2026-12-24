@@ -1,5 +1,5 @@
 /-
-  Block 1, Teil 3: Division mit Rest und schriftliche Division.
+  Block 1, Teil 5: Division mit Rest und schriftliche Division.
 
   Bei der schriftlichen Division liest man den Dividenden von *links* nach rechts. Darum
   schreiben wir ihn hier als Liste mit der höchsten Stelle zuerst, so wie er dasteht:
@@ -9,13 +9,13 @@ import Kern.Stellenwert
 
 namespace Kern
 
-/-- **Satz 3.1 (Division mit Rest)** Zu jeder Zahl a und jedem Teiler b > 0 gibt es den
+/-- **Satz 5.1 (Division mit Rest)** Zu jeder Zahl a und jedem Teiler b > 0 gibt es den
     Quotienten q und den Rest r mit a = b · q + r und r < b. -/
 theorem division_mit_rest (a b : Nat) (hb : 0 < b) :
     a = b * (a / b) + a % b ∧ a % b < b :=
   ⟨(Nat.div_add_mod a b).symm, Nat.mod_lt a hb⟩
 
-/-- **Satz 3.2 (Quotient und Rest sind eindeutig)** -/
+/-- **Satz 5.2 (Quotient und Rest sind eindeutig)** -/
 theorem division_eindeutig {a b q r : Nat} (h : a = b * q + r) (hr : r < b) :
     q = a / b ∧ r = a % b := by
   subst h
@@ -58,7 +58,7 @@ theorem teile_laenge (b r : Nat) (ds : List Nat) : (teile b r ds).1.length = ds.
   | nil => simp [teile]
   | cons d ds ih => simp [teile, ih]
 
-/-- **Satz 3.3 (Die schriftliche Division rechnet richtig)** Beginnt man mit dem Rest r,
+/-- **Satz 5.3 (Die schriftliche Division rechnet richtig)** Beginnt man mit dem Rest r,
     so gilt am Ende: b · Quotient + Rest = Wert von „r, dann die Ziffern“. Für r = 0 ist das
     der Dividend. -/
 theorem teile_richtig (b : Nat) (r : Nat) (ds : List Nat) :
@@ -74,7 +74,7 @@ theorem teile_richtig (b : Nat) (r : Nat) (ds : List Nat) :
       Nat.mul_zero, Nat.zero_add, Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc, ihr,
       ← Nat.add_assoc, ← Nat.add_mul, hx]
 
-/-- **Satz 3.4 (Die Divisortabelle reicht)** Ist der mitgeführte Rest kleiner als der
+/-- **Satz 5.4 (Die Divisortabelle reicht)** Ist der mitgeführte Rest kleiner als der
     Teiler und ist die heruntergeholte Stelle eine Ziffer, so ist die nächste Ziffer des
     Ergebnisses höchstens 9. Man braucht also nie mehr als die Vielfachen 1·b bis 9·b. -/
 theorem ziffer_des_quotienten {b r d : Nat} (hr : r < b) (hd : d < 10) :
@@ -82,7 +82,7 @@ theorem ziffer_des_quotienten {b r d : Nat} (hr : r < b) (hd : d < 10) :
   apply Nat.div_lt_of_lt_mul
   omega
 
-/-- **Satz 3.5 (Ablesen aus der Tabelle)** Die Ziffer `x / b` ist das größte k mit
+/-- **Satz 5.5 (Ablesen aus der Tabelle)** Die Ziffer `x / b` ist das größte k mit
     k · b ≤ x: Man nimmt die größte Zeile der Tabelle, die nicht über x hinausgeht. -/
 theorem tabelle_ablesen (x b : Nat) (hb : 0 < b) :
     x / b * b ≤ x ∧ x < (x / b + 1) * b := by
@@ -94,7 +94,7 @@ theorem tabelle_ablesen (x b : Nat) (hb : 0 < b) :
     have h3 : x / b * b = b * (x / b) := Nat.mul_comm _ _
     omega
 
-/-- **Satz 3.6** Jeder Rest unterwegs ist kleiner als der Teiler, also jede Ziffer des
+/-- **Satz 5.6** Jeder Rest unterwegs ist kleiner als der Teiler, also jede Ziffer des
     Ergebnisses eine Ziffer. -/
 theorem teile_ziffern (b : Nat) (hb : 0 < b) (r : Nat) (hr : r < b) (ds : List Nat)
     (hd : ∀ d ∈ ds, d < 10) :
@@ -111,8 +111,8 @@ theorem teile_ziffern (b : Nat) (hb : 0 < b) (r : Nat) (hr : r < b) (ds : List N
     · subst hq; exact ziffer_des_quotienten hr hd0
     · exact this.1 q hq
 
-/-- **Satz 3.7 (Ergebnis der schriftlichen Division)** Mit Anfangsrest 0 liefert das
-    Verfahren genau den Quotienten und den Rest von Satz 3.1. -/
+/-- **Satz 5.7 (Ergebnis der schriftlichen Division)** Mit Anfangsrest 0 liefert das
+    Verfahren genau den Quotienten und den Rest von Satz 5.1. -/
 theorem schriftlich_geteilt (b : Nat) (hb : 0 < b) (ds : List Nat) (hd : ∀ d ∈ ds, d < 10) :
     wertL 0 (teile b 0 ds).1 = wertL 0 ds / b ∧ (teile b 0 ds).2 = wertL 0 ds % b :=
   division_eindeutig (teile_richtig b 0 ds).symm (teile_ziffern b hb 0 hb ds hd).2

@@ -117,4 +117,11 @@ theorem ziffern_wert {ds : List Nat} (hz : Ziffern ds) (hn : Normiert ds) :
 theorem wert_null_anhaengen (ds : List Nat) : wert (0 :: ds) = 10 * wert ds := by
   simp [wert]
 
+/-- **Satz 1.6 (Führende Null streichen)** Eine Null als höchste Stelle ändert den Wert nicht:
+    0123 ist 123. -/
+theorem wert_fuehrende_null (ds : List Nat) : wert (ds ++ [0]) = wert ds := by
+  induction ds with
+  | nil => simp [wert]
+  | cons d ds ih => simp [wert, ih]
+
 end Kern

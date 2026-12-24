@@ -1,3 +1,5 @@
 import Kern.Stellenwert
 import Kern.Addition
+import Kern.Subtraktion
+import Kern.Multiplikation
 import Kern.Division
