@@ -6,6 +6,7 @@
 \input{praeambel}
 \usepackage[top=14mm,bottom=14mm,left=22mm,right=22mm]{geometry}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage[most]{tcolorbox}
 \pagestyle{empty}
 \input{fusszeile}
@@ -69,6 +70,34 @@ heißt $d_0 + 10\cdot d_1$ dasselbe wie $d_0 + (10\cdot d_1)$. Gleichrangige Zei
 nach rechts: $a - b - c = (a - b) - c$. Das ist eine Schreibweise, kein Satz; zu beweisen gibt
 es nichts. Lean liest Formeln nach denselben Regeln, darum sagen die Sätze hier und dort
 dasselbe.
+
+\section*{0\quad Rechengesetze}
+
+Diese Sätze beweist Lean selbst, im eigenen Kern, aus den Peano-Axiomen und den Definitionen
+von plus und mal. Hier bekommen sie Nummern und Namen.
+
+\satz{0.1}{Vertauschungsgesetz}{vertauschung}
+$a + b = b + a$ und $a\cdot b = b\cdot a$. Übernommen aus \texttt{Nat.add\_comm} und
+\texttt{Nat.mul\_comm}.
+
+\satz{0.2}{Verbindungsgesetz}{verbindung}
+$(a + b) + c = a + (b + c)$ und $(a\cdot b)\cdot c = a\cdot(b\cdot c)$. Übernommen aus
+\texttt{Nat.add\_assoc} und \texttt{Nat.mul\_assoc}.
+
+\satz{0.3}{Verteilungsgesetz}{verteilung}
+$a\cdot(b + c) = a\cdot b + a\cdot c$ und $(a + b)\cdot c = a\cdot c + b\cdot c$. Übernommen aus
+\texttt{Nat.mul\_add} und \texttt{Nat.add\_mul}.
+
+\satz{0.4}{Null und Eins}{null\_und\_eins}
+$a + 0 = a$, $a\cdot 1 = a$ und $a\cdot 0 = 0$.
+
+\satz{0.5}{Minus in den natürlichen Zahlen}{minus\_nat}
+Ist $b$ nicht größer als $a$, so ist $a - b$ die Zahl, die mit $b$ zusammen $a$ ergibt:
+$(a - b) + b = a$. Ist $b$ größer, setzt Lean $a - b = 0$. Das ist eine Festlegung, keine
+Differenz; darum verlangt jeder Satz über minus, dass $b$ nicht größer ist als $a$.
+
+Einfache Umformungen mit diesen Gesetzen erledigt in den Beweisen die Taktik \texttt{omega}. Sie
+setzt nichts voraus, sondern erzeugt für jede Umformung einen Beweis, den Lean prüft.
 
 \section*{1\quad Stellenwert}
 
@@ -171,7 +200,7 @@ Sind beide Faktoren aus Ziffern, so ist jede Stelle des Ergebnisses eine Ziffer.
 
 Im Beweis beginnen die Zeilen mit der Einerziffer des zweiten Faktors; auf dem Papier beginnt
 man meist mit der höchsten. Das vertauscht nur die Summanden. Dass dabei dasselbe herauskommt,
-folgt aus dem Vertauschungs- und dem Verbindungsgesetz, ist hier aber nicht eigens bewiesen.
+folgt aus den Sätzen 0.1 und 0.2; als eigener Satz über die Zeilen ist es nicht formalisiert.
 
 \section*{5\quad Division mit Rest, schriftlich teilen}
 
@@ -206,7 +235,7 @@ Darum ist jede Stelle des Ergebnisses eine Ziffer.
 \satz{5.7}{Ergebnis}{schriftlich\_geteilt}
 Mit Anfangsrest $0$ liefert das Verfahren genau Quotient und Rest von Satz 5.1.
 
-\clearpage
+\needspace{0.42\textheight}% Lernhilfen nicht über den Seitenumbruch teilen
 \section*{Welche Lernhilfe auf welchem Satz ruht}
 
 \begin{itemize}[leftmargin=5mm,itemsep=0.1ex]

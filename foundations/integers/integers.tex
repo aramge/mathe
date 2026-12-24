@@ -6,6 +6,7 @@
 \input{praeambel}
 \usepackage[top=14mm,bottom=14mm,left=22mm,right=22mm]{geometry}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage[most]{tcolorbox}
 \pagestyle{empty}
 \input{fusszeile}
@@ -15,12 +16,6 @@
 \definecolor{akzent}{HTML}{1F5F8B}
 \definecolor{grauton}{HTML}{6B7280}
 \definecolor{warnung}{HTML}{B45309}
-
-\newtcolorbox{kasten}[1]{enhanced,breakable=false,colback=akzent!6,colframe=akzent,
-  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
-  title={#1},coltitle=white,colbacktitle=akzent,fonttitle=\bfseries}
-\newcommand{\gesetz}[3]{% #1 Name, #2 Formel, #3 Lean
-  \item[] \makebox[42mm][l]{#1}#2\hfill{\footnotesize\color{grauton}\texttt{#3}}}
 
 \newcommand{\satz}[3]{% #1 Nummer, #2 Titel, #3 Lean-Name
   \par\medskip\textbf{\color{akzent}Satz #1 \enspace #2}\hfill
@@ -56,101 +51,113 @@ von $-n$ ist $n$. Geschrieben: $|n| = |{-n}| = n$.
 \vereinbarung{Das Vorzeichen}
 Es gilt die Vereinbarung aus Block 1 (Klammern zuerst, Punkt vor Strich, sonst von links).
 Neu ist das Minus als Vorzeichen. Ob man $-a\cdot b$ als $(-a)\cdot b$ oder als $-(a\cdot b)$
-liest, ist gleich, denn nach Satz 8.1 kommt dasselbe heraus; die Klammer darf man weglassen.
+liest, ist gleich, denn nach Satz 9.1 kommt dasselbe heraus; die Klammer darf man weglassen.
 Bei Potenzen, die erst später kommen, ist es nicht gleich: Die Potenz bindet stärker als das
 Vorzeichen, $-3^4 = -(3^4) = -81$, dagegen $(-3)^4 = 81$. Lean liest beides ebenso.
 
-Die Rechengesetze beweist Lean selbst, ohne fremde Bibliothek. Sie werden hier übernommen:
+\section*{6\quad Rechengesetze in $\mathbb{Z}$}
 
-\begin{kasten}{Rechengesetze, aus dem Lean-Kern übernommen (\texttt{Int.})}
-\begin{itemize}[leftmargin=0mm,itemsep=0.2ex,topsep=0pt]
-\gesetz{Vertauschungsgesetz}{$a + b = b + a$, \quad $a \cdot b = b \cdot a$}{add\_comm, mul\_comm}
-\gesetz{Verbindungsgesetz}{$(a + b) + c = a + (b + c)$, \quad $(a\cdot b)\cdot c = a\cdot(b\cdot c)$}{add\_assoc, mul\_assoc}
-\gesetz{Verteilungsgesetz}{$(a + b)\cdot c = a\cdot c + b\cdot c$}{add\_mul}
-\gesetz{Gegenzahl}{$-a + a = 0$}{add\_left\_neg}
-\gesetz{Null mal}{$0 \cdot a = 0$}{zero\_mul}
-\end{itemize}
-\end{kasten}
+Diese Sätze beweist Lean selbst, im eigenen Kern, ohne fremde Bibliothek. Hier bekommen sie
+Nummern und Namen.
 
-\section*{6\quad Ganze Zahlen}
+\satz{6.1}{Vertauschungsgesetz}{vertauschung\_ganz}
+$a + b = b + a$ und $a\cdot b = b\cdot a$. Übernommen aus \texttt{Int.add\_comm} und
+\texttt{Int.mul\_comm}.
 
-\satz{6.1}{Zwei Sorten}{ganz\_oder\_gegenzahl}
+\satz{6.2}{Verbindungsgesetz}{verbindung\_ganz}
+$(a + b) + c = a + (b + c)$ und $(a\cdot b)\cdot c = a\cdot(b\cdot c)$. Übernommen aus
+\texttt{Int.add\_assoc} und \texttt{Int.mul\_assoc}.
+
+\satz{6.3}{Verteilungsgesetz}{verteilung\_ganz}
+$a\cdot(b + c) = a\cdot b + a\cdot c$ und $(a + b)\cdot c = a\cdot c + b\cdot c$. Übernommen aus
+\texttt{Int.mul\_add} und \texttt{Int.add\_mul}.
+
+\satz{6.4}{Gegenzahl}{gegenzahl\_plus}
+Zu jeder ganzen Zahl $a$ gibt es $-a$ mit $-a + a = 0$. Übernommen aus
+\texttt{Int.add\_left\_neg}.
+
+\satz{6.5}{Null und Eins}{null\_und\_eins\_ganz}
+$a + 0 = a$, $a\cdot 1 = a$ und $0\cdot a = 0$.
+
+\section*{7\quad Ganze Zahlen}
+
+\satz{7.1}{Zwei Sorten}{ganz\_oder\_gegenzahl}
 Jede ganze Zahl ist eine natürliche Zahl $n$ oder ihre Gegenzahl $-n$.
 
-\satz{6.2}{Mit natürlichen Zahlen rechnet man wie vorher}{einbettung}
+\satz{7.2}{Mit natürlichen Zahlen rechnet man wie vorher}{einbettung}
 Rechnet man mit zwei natürlichen Zahlen in den ganzen Zahlen, so erhält man dieselbe Summe und
 dasselbe Produkt wie in den natürlichen Zahlen. Auch ist die eine genau dann kleiner oder gleich
 der anderen, wenn sie es dort ist. Darum gilt Block 1 weiter, ohne neuen Beweis.
 
-\satz{6.3}{Jede ganze Zahl hat einen Vorgänger}{vorgaenger}
+\satz{7.3}{Jede ganze Zahl hat einen Vorgänger}{vorgaenger}
 Auch die $0$: Sie ist der Nachfolger von $-1$. Das Axiom P3 gilt hier nicht mehr; genau das ist
 der Unterschied zu den natürlichen Zahlen.
 
-\satz{6.4}{Die Gegenzahl}{gegenzahl}
+\satz{7.4}{Die Gegenzahl ist eindeutig}{gegenzahl}
 $a + (-a) = 0$, und $-a$ ist die einzige Zahl mit dieser Eigenschaft: Gilt $b + a = 0$, so ist
 $b = -a$. Die Gegenzahl der Gegenzahl ist die Zahl selbst: $-(-a) = a$.
 
-\section*{7\quad Plus und minus}
+\section*{8\quad Plus und minus}
 
-\satz{7.1}{Minus ist plus Gegenzahl}{minus\_ist\_plus\_gegenzahl}
+\satz{8.1}{Minus ist plus Gegenzahl}{minus\_ist\_plus\_gegenzahl}
 $a - b = a + (-b)$.
 
-\satz{7.2}{Kleinere minus größere}{kleiner\_minus\_groesser}
+\satz{8.2}{Kleinere minus größere}{kleiner\_minus\_groesser}
 Ist $n$ größer als $m$, so ist $m - n = -(n - m)$: Man rechnet „größere minus kleinere“ und setzt
 ein Minus davor.
 
-\satz{7.3}{Schriftlich minus, auch mit negativem Ergebnis}{schriftlich\_minus\_ganz}
+\satz{8.3}{Schriftlich minus, auch mit negativem Ergebnis}{schriftlich\_minus\_ganz}
 Ist die untere Zahl nicht größer, rechnet man wie in Abschnitt 3. Sonst vertauscht man die
 beiden Zahlen, rechnet schriftlich und setzt ein Minus vor das Ergebnis:
 $357 - 834 = -(834 - 357) = -477$.
 
-\satz{7.4}{Plus mit Vorzeichen}{plus\_mit\_vorzeichen}
+\satz{8.4}{Plus mit Vorzeichen}{plus\_mit\_vorzeichen}
 Zwei negative Zahlen: $(-m) + (-n) = -(m + n)$, Beträge addieren, Minus davor. Eine negative
-und eine positive: $(-m) + n = n - m$, weiter mit Satz 7.2.
+und eine positive: $(-m) + n = n - m$, weiter mit Satz 8.2.
 
-\section*{8\quad Mal}
+\section*{9\quad Mal}
 
-\satz{8.1}{Minus mal plus gibt minus}{minus\_mal\_plus}
+\satz{9.1}{Minus mal plus gibt minus}{minus\_mal\_plus}
 $(-a)\cdot b = -(a \cdot b)$. Der Beweis ist kurz genug für die Tafel:
 \[ (-a)\cdot b + a\cdot b = (-a + a)\cdot b = 0\cdot b = 0, \]
-also ist $(-a)\cdot b$ nach Satz 6.4 die Gegenzahl von $a\cdot b$.
+mit den Sätzen 6.3, 6.4 und 6.5. Also ist $(-a)\cdot b$ nach Satz 7.4 die Gegenzahl von $a\cdot b$.
 
-\satz{8.2}{Plus mal minus gibt minus}{plus\_mal\_minus}
-$a\cdot(-b) = -(a\cdot b)$. Das folgt aus 8.1 mit dem Vertauschungsgesetz.
+\satz{9.2}{Plus mal minus gibt minus}{plus\_mal\_minus}
+$a\cdot(-b) = -(a\cdot b)$. Das folgt aus 9.1 mit dem Vertauschungsgesetz 6.1.
 
-\satz{8.3}{Minus mal minus gibt plus}{minus\_mal\_minus}
-$(-a)\cdot(-b) = a\cdot b$: Nach 8.1 und 8.2 ist es $-(-(a\cdot b))$, nach 6.4 also $a\cdot b$.
+\satz{9.3}{Minus mal minus gibt plus}{minus\_mal\_minus}
+$(-a)\cdot(-b) = a\cdot b$: Nach 9.1 und 9.2 ist es $-(-(a\cdot b))$, nach 7.4 also $a\cdot b$.
 
-\satz{8.4}{Schriftlich mal mit Vorzeichen}{schriftlich\_mal\_ganz}
+\satz{9.4}{Schriftlich mal mit Vorzeichen}{schriftlich\_mal\_ganz}
 Der Betrag des Produkts ist das Produkt der Beträge, schriftlich gerechnet wie in Abschnitt 4.
-Das Vorzeichen kommt aus 8.1 bis 8.3: $(-478)\cdot(-36) = 478\cdot 36 = 17208$.
+Das Vorzeichen kommt aus 9.1 bis 9.3: $(-478)\cdot(-36) = 478\cdot 36 = 17208$.
 
-\section*{9\quad Ordnung}
+\section*{10\quad Ordnung}
 
-\satz{9.1}{Negative Zahlen liegen links der 0}{links\_der\_null}
+\satz{10.1}{Negative Zahlen liegen links der 0}{links\_der\_null}
 $-n \le 0 \le n$ für jede natürliche Zahl $n$.
 
-\satz{9.2}{Spiegeln an der 0}{spiegeln}
+\satz{10.2}{Spiegeln an der 0}{spiegeln}
 Ist $a < b$, so ist $-b < -a$. Weil $3 < 5$, ist $-5 < -3$.
 
-\clearpage
+\needspace{0.42\textheight}% Lernhilfen nicht über den Seitenumbruch teilen
 \section*{Welche Lernhilfe auf welchem Satz ruht}
 
 \begin{itemize}[leftmargin=5mm,itemsep=0.1ex]
-\lernhilfe{Zahlengerade}{Sätze 9.1 und 9.2: Die negativen Zahlen liegen links der $0$, als
+\lernhilfe{Zahlengerade}{Sätze 10.1 und 10.2: Die negativen Zahlen liegen links der $0$, als
   Spiegelbild der positiven.}
-\lernhilfe{„Größere minus kleinere, Minus davor“}{Sätze 7.2 und 7.3. Ein neues schriftliches
+\lernhilfe{„Größere minus kleinere, Minus davor“}{Sätze 8.2 und 8.3. Ein neues schriftliches
   Verfahren braucht es nicht.}
-\lernhilfe{„Minus minus wird plus“}{Sätze 7.1 und 6.4: $5 - (-3) = 5 + (-(-3)) = 5 + 3$.}
-\lernhilfe{„Minus mal minus gibt plus“}{Satz 8.3. Die Begründung steht in 8.1 und passt in
+\lernhilfe{„Minus minus wird plus“}{Sätze 8.1 und 7.4: $5 - (-3) = 5 + (-(-3)) = 5 + 3$.}
+\lernhilfe{„Minus mal minus gibt plus“}{Satz 9.3. Die Begründung steht in 9.1 und passt in
   eine Zeile.}
-\lernhilfe{Vorzeichen zuerst, dann rechnen}{Sätze 7.4 und 8.4: Man rechnet immer mit Beträgen,
+\lernhilfe{Vorzeichen zuerst, dann rechnen}{Sätze 8.4 und 9.4: Man rechnet immer mit Beträgen,
   wie in Block 1, und setzt das Vorzeichen nach Regel.}
 \end{itemize}
 
 Bilder wie Schulden und Guthaben oder ein Thermometer sind Lernhilfen, keine Beweise. Sie
 passen, solange sie dieselben Regeln haben. Bei „minus mal minus“ hinken die meisten Bilder.
 Gut trägt das Fortsetzen einer Reihe: $(-2)\cdot 2 = -4$, $(-2)\cdot 1 = -2$, $(-2)\cdot 0 = 0$,
-also $(-2)\cdot(-1) = 2$. Auch das ist eine Lernhilfe; bewiesen wird es in 8.1 bis 8.3.
+also $(-2)\cdot(-1) = 2$. Auch das ist eine Lernhilfe; bewiesen wird es in 9.1 bis 9.3.
 
 \end{document}

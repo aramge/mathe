@@ -48,10 +48,15 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
 
 * Stand
 ** Block 1: Natürliche Zahlen schriftlich (24.12.2026)
-- Lean: =lean/Kern/Stellenwert.lean=, =Addition.lean=, =Subtraktion.lean=,
-  =Multiplikation.lean=, =Division.lean=. 33 Lean-Sätze, davon 22 im Pamphlet nummeriert,
+- Lean: =lean/Kern/Gesetze.lean=, =Stellenwert.lean=, =Addition.lean=, =Subtraktion.lean=,
+  =Multiplikation.lean=, =Division.lean=. 38 Lean-Sätze, davon 27 im Pamphlet nummeriert,
   alle bewiesen, ohne =sorry=.
-- Pamphlet: =whole-numbers/whole-numbers.pdf=, drei Seiten.
+- Pamphlet: =whole-numbers/whole-numbers.pdf=, vier Seiten.
+- Abschnitt 0 nennt die Rechengesetze, die Lean selbst beweist (Vertauschungs-,
+  Verbindungs-, Verteilungsgesetz, Null und Eins, Minus in ℕ mit der Festlegung a − b = 0
+  für b > a). Vorher benutzten die Beweise sie stillschweigend. Jede Nummer im Pamphlet hat
+  jetzt genau einen Lean-Satz im Kern; die übernommenen verweisen in einer Zeile auf den
+  Lean-Kern.
 - Bewiesen sind: Stellenwertdarstellung (gibt es, aus Ziffern, eindeutig), Null anhängen,
   führende Null streichen, die schriftliche Addition (rechnet richtig, Übertrag höchstens
   1), die schriftliche Subtraktion (rechnet richtig, einmal leihen reicht), die
@@ -67,12 +72,12 @@ einmal gesichert, und die Didaktik ruht sichtbar darauf.
   =omega=) trägt den Schulstoff gut. Drei Beweisschritte brauchten einen zweiten Anlauf.
 
 ** Block 2: Ganze Zahlen (24.12.2026)
-- Lean: =lean/Kern/Ganz.lean=, 14 Sätze, alle im Pamphlet nummeriert (6.1 bis 9.2), ohne
-  =sorry=. Die Nummern schließen an Block 1 an: Der Kern soll am Ende *ein* Dokument sein.
-- Pamphlet: =integers/integers.pdf=, zwei Seiten.
+- Lean: =lean/Kern/Ganz.lean=, 19 Sätze, alle im Pamphlet nummeriert (6.1 bis 10.2), ohne
+  =sorry=. Abschnitt 6 sind die Rechengesetze in ℤ aus dem Lean-Kern. Die Nummern schließen an Block 1 an: Der Kern soll am Ende *ein* Dokument sein.
+- Pamphlet: =integers/integers.pdf=, drei Seiten.
 - Grundlage ist =Int= aus dem Lean-Kern: eine natürliche Zahl oder die Gegenzahl einer
   positiven. Die Rechengesetze (Vertauschungs-, Verbindungs-, Verteilungsgesetz, Gegenzahl,
-  0 · a = 0) sind dort bewiesen und werden übernommen, im Pamphlet in einem eigenen Kasten.
+  0 · a = 0) sind dort bewiesen und werden übernommen, als nummerierte Sätze 6.1 bis 6.5.
 - Bewiesen sind: zwei Sorten ganzer Zahlen, Einbettung (Block 1 gilt weiter), jede Zahl hat
   einen Vorgänger (P3 fällt weg), Gegenzahl und ihre Eindeutigkeit, minus ist plus
   Gegenzahl, kleinere minus größere, schriftlich minus mit negativem Ergebnis, plus mit

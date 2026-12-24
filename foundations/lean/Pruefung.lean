@@ -4,6 +4,13 @@ import Kern
 
 open Kern
 
+-- Block 1, Abschnitt 0: Rechengesetze (aus dem Lean-Kern)
+#print axioms vertauschung
+#print axioms verbindung
+#print axioms verteilung
+#print axioms null_und_eins
+#print axioms minus_nat
+
 #print axioms wert_ziffern
 #print axioms ziffern_ziffern
 #print axioms ziffern_normiert
@@ -38,6 +45,11 @@ open Kern
 #eval teile 7 0 [8, 5, 7, 4]               -- ([1, 2, 2, 4], 6): 8574 = 7 · 1224 + 6
 
 -- Block 2: Ganze Zahlen
+#print axioms vertauschung_ganz
+#print axioms verbindung_ganz
+#print axioms verteilung_ganz
+#print axioms gegenzahl_plus
+#print axioms null_und_eins_ganz
 #print axioms ganz_oder_gegenzahl
 #print axioms einbettung
 #print axioms vorgaenger
@@ -54,5 +66,5 @@ open Kern
 #print axioms spiegeln
 
 #eval (357 : Int) - 834                                        -- -477
-#eval -(wert (subtrahiere 0 (ziffern 834) (ziffern 357)) : Int)  -- -477, nach Satz 7.3
+#eval -(wert (subtrahiere 0 (ziffern 834) (ziffern 357)) : Int)  -- -477, nach Satz 8.3
 #eval (-478 : Int) * -36                                       -- 17208
